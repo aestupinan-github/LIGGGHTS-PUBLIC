@@ -51,6 +51,12 @@ Generated high-level documentation (session reports, analyses, QA reviews, hando
 
 **Status:** RESOLVED ✅
 
+## ▶ BASELINE MARK (2026-12-02): git tag `stopgap-baseline`
+
+All results up to this tag used run_029 + the LIGGGHTS STOPGAP contact point (Spec 04 R04.2b) and
+are OK (numerical verification): `DOCUMENTATION.md/STOPGAP_BASELINE_20261202.md`. Next: replace the
+STOPGAP by the run_031 contact point (delivered 2026-12-01) and compare against this baseline.
+
 ## ▶ RESUME HERE (2026-11-18) — current state, open items, next steps
 
 **State:** surrogate cube–wall contact works for face, edge, corner and spinning cases

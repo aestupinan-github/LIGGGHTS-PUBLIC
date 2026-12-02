@@ -116,6 +116,11 @@ Recorded here and in MEMORY.md; removed by RF-8b.
 
 Request to the surrogate (training) team: `DOCUMENTATION.md/REQUEST_SURROGATE_TEAM_CONTACT_POINT_20261117.md`.
 
+**Baseline mark (2026-12-02):** all results up to git tag `stopgap-baseline` were obtained with
+this STOPGAP and run_029 and are considered OK (numerical verification):
+`DOCUMENTATION.md/STOPGAP_BASELINE_20261202.md`. The surrogate team delivered run_031 (signed
+distance + contact point, 2026-12-01); its integration (RF-8b) is compared against this baseline.
+
 ### R04.2c: Surface Model `surrogate` (explicit selection)
 
 - RF-9: THE SYSTEM SHALL provide a surface model `surface surrogate`, selected explicitly in
