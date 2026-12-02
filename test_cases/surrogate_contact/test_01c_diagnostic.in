@@ -3,7 +3,7 @@
 # Purpose: Capture detailed diagnostic information during contact
 # Includes dump file output and extra thermo information
 # 
-# Model: run_029 (ss-cube-walls, 84.7% accuracy)
+# Model: run_031 (ss-cube-walls: signed distance + contact point; until tag stopgap-baseline run_029)
 
 # ===== Simulation Control =====
 units           si

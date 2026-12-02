@@ -104,3 +104,38 @@ collects (z_unit, L, q, d) and calls `SurrogateContactModel::query_overlap_batch
 `model.forward(position_z[n], quat[n,4])`). Results are stored per local atom
 (`surrogate_batch_slot_[i]` → `surrogate_batch_sd_unit_/sd_phys_`); the contact loop reads them.
 `query_overlap` (single) is kept for tests and diagnostics.
+
+## run_031 integration (R04.2b-i, 2026-12-02)
+
+**Files.**
+
+| File | Change |
+|---|---|
+| `src/scaler_parser.{h,cpp}` | read `ss_model_record_v2` only; fields of Spec 00 R00.14 (incl. `ref` rows); `h_method` replaces `h_exact_method` |
+| `src/surrogate_contact.h` | `load_model` validates the v2 contract; `query_batch` feeds `[n,5]` float64, reads the 4-tensor tuple; single `query_overlap` removed (only the batch path is used) |
+| `src/surrogate_interface.h` | new `quat_multiply`, `wall_frame_rotation(d, Q)`; removed `h_exact_cube`, `contact_point_cube` (STOPGAP), `denormalize_signed_distance`, `prepare_input_tensor`; `ShapeGeometry` keeps bounding radius, inertia, volume factors only |
+| `src/surrogate_validator.h` | raw-output/denormalization checks replaced by `validate_model_result(sd, cp)` |
+| `src/fix_wall_gran.{h,cpp}` | batch stores sd and contact-point offset (world, physical) per query; contact loop uses them; STOPGAP block removed |
+| `src/atom_vec_surrogate.cpp` | shape geometry selected by `h_method` |
+| `SS_models/ss-cube-walls/` | `model.pt`, `scalers.dat`, `run.json` of run_031 |
+| `tests/unit/*` | model test: `ref` rows (tol 1e-6), lever-arm table, side-wall vs floor equivalence; geometry test: wall-frame rotation |
+
+**Algorithm (per step and wall, `surrogate_batch_query`).**
+```
+for each candidate i (same gates as before: group, bounding-sphere reach, z_unit <= z_prefilter):
+    d   = unit(delta)                         # centre -> wall, world
+    Q   = wall_frame_rotation(d)              # R(Q) d = -e_z ; identity for the floor
+    q_w = canonical(normalize(Q ⊗ q_i))
+    row = [z_unit, q_w]
+(sd, cp) = model.forward([n,5] float64)        # one call
+for each i: check finite; sd_phys = sd*L; cp_off = L * R(Q)^T cp   (world)
+```
+Contact loop: `deltan = sd_phys`; if contact: `sidata.contact_point = x_i + cp_off`.
+
+`wall_frame_rotation`: `t = −e_z`; if `d·t > −1 + 1e-12`, `Q = normalize(1 + d·t, d × t)` (shortest
+rotation); otherwise (ceiling, d = +e_z) `Q = (0, 1, 0, 0)` (180° about x). Deterministic.
+
+**Design decisions.** Kept the batch (R04.2f) and the existing gates, so only the model call and
+its post-processing change. The single-query function is removed instead of ported, because no
+code path uses it (fewer contracts to keep in sync). The analytic cube functions are removed from
+LIGGGHTS: with run_031 the geometry lives inside the model (rule 1).

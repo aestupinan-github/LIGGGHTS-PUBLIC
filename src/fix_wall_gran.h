@@ -322,14 +322,23 @@ class FixWallGran : public Fix, public LIGGGHTS::IContactHistorySetup {
 #ifdef SURROGATE_ACTIVE_FLAG
   std::unique_ptr<SurrogateContactModel> surrogate_contact_model_;
 
-  /// Per-shape geometry of the loaded model (Spec 03 R03.9); selected by h_exact_method
+  /// Per-shape constants of the loaded model (Spec 03 R03.9); selected by scalers.dat h_method
   const SurrogateInterface::ShapeGeometry *surrogate_shape_;
 
-  /// Batched model evaluation per step (Spec 04 R04.2f)
+  /**
+   * @brief Batched model evaluation per step and wall (Spec 04 R04.2f, R04.2b-i)
+   *
+   * Collects all candidate particles of this wall and evaluates signed distance and contact
+   * point in one model call; results are read by the contact loop through surrogate_batch_slot_.
+   *
+   * @param neighborList wall neighbour list (local atom indices)
+   * @param nNeigh       its length
+   */
   void surrogate_batch_query(const int *neighborList, int nNeigh);
   std::vector<int> surrogate_batch_slot_;        ///< per local atom: index into results, -1 = not queried
-  std::vector<double> surrogate_batch_sd_unit_;  ///< dimensionless signed distance per query
+  std::vector<double> surrogate_batch_sd_unit_;  ///< signed distance per query, units of L
   std::vector<double> surrogate_batch_sd_phys_;  ///< physical signed distance per query
+  std::vector<double> surrogate_batch_cp_off_;   ///< [3 per query] contact point - centre, world frame, physical
   
   // Validation diagnostics (Phase 3C)
   double energy_prev_;

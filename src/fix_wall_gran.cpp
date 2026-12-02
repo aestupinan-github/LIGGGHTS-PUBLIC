@@ -684,16 +684,16 @@ void FixWallGran::init()
 
             surrogate_contact_model_->load_model(shape_name.c_str());
 
-            // Per-shape geometry layer (Spec 03 R03.9): selected by h_exact_method
+            // Per-shape constants (Spec 03 R03.9): selected by scalers.dat h_method
             surrogate_shape_ = SurrogateInterface::shape_geometry_for(
-                surrogate_contact_model_->scaler_record.h_exact_method.c_str());
+                surrogate_contact_model_->scaler_record.h_method.c_str());
             if(!surrogate_shape_)
             {
                 char msg[512];
                 snprintf(msg, 512,
-                  "Surrogate shape '%s': no geometry implemented for h_exact_method '%s'",
+                  "Surrogate shape '%s': no geometry implemented for h_method '%s'",
                   shape_name.c_str(),
-                  surrogate_contact_model_->scaler_record.h_exact_method.c_str());
+                  surrogate_contact_model_->scaler_record.h_method.c_str());
                 error->fix_error(FLERR, this, msg);
             }
 
@@ -701,9 +701,11 @@ void FixWallGran::init()
             {
                 char msg[1024];
                 snprintf(msg, 1024, 
-                  "Surrogate model loaded: shape='%s', model='%s', scalers='%s'",
+                  "Surrogate model loaded: shape='%s', run_id='%s', model='%s' (sha256 %s), scalers='%s'",
                   shape_name.c_str(),
+                  surrogate_contact_model_->scaler_record.run_id.c_str(),
                   surrogate_contact_model_->model_file_path.c_str(),
+                  surrogate_contact_model_->scaler_record.model_sha256.c_str(),
                   surrogate_contact_model_->scaler_file_path.c_str());
                 error->message(FLERR, msg);
             }
@@ -1205,11 +1207,11 @@ void FixWallGran::post_force_primitive(int vflag)
       }
       #endif
 
-      // **Surrogate Contact Model Query (Spec 04, T4.2)**
-      // The surrogate replaces the geometric overlap. run_029 contract (verified
-      // against the training code, see surrogate_contact.h):
-      //   z_unit  = centre distance to wall / L   (resolveContact returns dist - radius)
-      //   sd_unit = (out*y_scale + y_mean) - h_exact(q),  deltan = sd_unit * L
+      // **Surrogate Contact Model Query (Spec 04, T4.2, R04.2b-i)**
+      // The surrogate replaces the contact geometry. run_031 contract (Spec 00 R00.11-R00.13,
+      // see surrogate_contact.h): input z_unit = centre distance to wall / L and the orientation
+      // in the wall frame; output signed distance (deltan = sd_unit * L) and contact point,
+      // both from the same batched model call of this step (surrogate_batch_query).
       #ifdef SURROGATE_ACTIVE_FLAG
       if(atom->surrogate_flag) {
         const double L_actual = atom->characteristic_length[iPart];
@@ -1270,24 +1272,10 @@ void FixWallGran::post_force_primitive(int vflag)
           continue;
         }
 
-        // ------------------------------------------------------------------
-        // STOPGAP (Spec 04 R04.2b): contact point computed in LIGGGHTS from the
-        // exact shape geometry (h_exact) of the same option4 evaluation.
-        // It MUST come from the surrogate model output once available
-        // (Constitution rule 1; DOCUMENTATION.md/REQUEST_SURROGATE_TEAM_CONTACT_POINT_20261117.md).
-        // Cube only (via the per-shape layer, Spec 03 R03.9).
-        // ------------------------------------------------------------------
-        {
-          double q_canon[4] = {atom->quaternion[iPart][0], atom->quaternion[iPart][1],
-                               atom->quaternion[iPart][2], atom->quaternion[iPart][3]};
-          SurrogateInterface::canonicalize_quaternion(q_canon);
-          SurrogateInterface::normalize_quaternion(q_canon);
-          double cp_unit[3];
-          if(!surrogate_shape_->contact_point(q_canon, dir_wall, sd_unit, cp_unit))
-            error->fix_error(FLERR, this, "Surrogate: contact point undefined for a contact (internal error)");
-          for(int k = 0; k < 3; k++)
-            sidata.contact_point[k] = x_[iPart][k] + L_actual * cp_unit[k];
-        }
+        // Contact point from the same model call as the signed distance (run_031,
+        // Spec 04 R04.2b-i, Constitution rule 1): offset from the centre, world frame
+        for(int k = 0; k < 3; k++)
+          sidata.contact_point[k] = x_[iPart][k] + surrogate_batch_cp_off_[3*bslot + k];
         sidata.is_non_spherical = true;   // native models apply torque = r x F
       }
       #endif
@@ -1409,8 +1397,8 @@ void FixWallGran::post_force_primitive(int vflag)
  * Applies the same geometric gates as the contact loop (group mask, reach of the bounding
  * sphere, z_prefilter) and evaluates the model for all remaining particles in one forward
  * pass. Results are stored per local atom index in surrogate_batch_slot_ (-1 = not queried)
- * and surrogate_batch_sd_unit_/sd_phys_. Results are identical to per-particle calls
- * (batched and single forward passes agree to float32 round-off, ~5e-7 in raw output).
+ * and surrogate_batch_sd_unit_/sd_phys_/cp_off_ (signed distance and contact point from the
+ * same call, run_031, Spec 04 R04.2b-i). Batched and one-row evaluation agree to round-off.
  *
  * @param neighborList wall neighbour list (local atom indices)
  * @param nNeigh       its length
@@ -1453,13 +1441,15 @@ void FixWallGran::surrogate_batch_query(const int *neighborList, int nNeigh)
   const int n = (int)z.size();
   surrogate_batch_sd_unit_.resize(n);
   surrogate_batch_sd_phys_.resize(n);
+  surrogate_batch_cp_off_.resize(3 * (size_t)n);
   if(n > 0)
-    surrogate_contact_model_->query_overlap_batch(
+    surrogate_contact_model_->query_batch(
       n, z.data(), L.data(),
       reinterpret_cast<const double (*)[4]>(q.data()),
       reinterpret_cast<const double (*)[3]>(d.data()),
       id.data(), update->ntimestep,
-      surrogate_batch_sd_unit_.data(), surrogate_batch_sd_phys_.data());
+      surrogate_batch_sd_unit_.data(), surrogate_batch_sd_phys_.data(),
+      reinterpret_cast<double (*)[3]>(surrogate_batch_cp_off_.data()));
 }
 #endif
 

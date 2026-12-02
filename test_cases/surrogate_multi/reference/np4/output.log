@@ -1,4 +1,4 @@
-LIGGGHTS (Version LIGGGHTS-PUBLIC 3.8.0, compiled 2026-11-18 11:10:39 by su_estupinan, git commit ceedc090eb15b4b534d21d318a22f629123ad4cd, build configuration: MPI VTK SURROGATE SMALLBIG, models: HERTZ TANGENTIAL_HISTORY TANGENTIAL_NO_HISTORY COHESION_SJKR COHESION_SJKR2 ROLLING_EPSD2 SURFACE_DEFAULT SURFACE_SURROGATE)
+LIGGGHTS (Version LIGGGHTS-PUBLIC 3.8.0, compiled 2026-12-02 09:40:07 by su_estupinan, git commit eabffe343a11fb8e9c0cfe541f77201e0a49ee77, build configuration: MPI VTK SURROGATE SMALLBIG, models: HERTZ TANGENTIAL_HISTORY TANGENTIAL_NO_HISTORY COHESION_SJKR COHESION_SJKR2 ROLLING_EPSD2 SURFACE_DEFAULT SURFACE_SURROGATE)
 Registered surrogate shape: ss-cube (key=0)
 Created orthogonal box = (-0.06 -0.06 0) to (0.06 0.06 0.2)
   1 by 2 by 2 MPI processor grid
@@ -82,18 +82,18 @@ WARNING:
 
  (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/contact_models.h:365)
 Loading surrogate contact model for shape 'ss-cube' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:682)
-Surrogate model loaded: shape='ss-cube', model='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/model.pt', scalers='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/scalers.dat' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:708)
+Surrogate model loaded: shape='ss-cube', run_id='run_031', model='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/model.pt' (sha256 a15655591c1cec19c9eb96bb44f3e106427cb6d66fcf897a73b2101861123320), scalers='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/scalers.dat' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:710)
 Loading surrogate contact model for shape 'ss-cube' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:682)
-Surrogate model loaded: shape='ss-cube', model='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/model.pt', scalers='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/scalers.dat' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:708)
+Surrogate model loaded: shape='ss-cube', run_id='run_031', model='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/model.pt' (sha256 a15655591c1cec19c9eb96bb44f3e106427cb6d66fcf897a73b2101861123320), scalers='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/scalers.dat' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:710)
 Loading surrogate contact model for shape 'ss-cube' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:682)
-Surrogate model loaded: shape='ss-cube', model='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/model.pt', scalers='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/scalers.dat' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:708)
+Surrogate model loaded: shape='ss-cube', run_id='run_031', model='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/model.pt' (sha256 a15655591c1cec19c9eb96bb44f3e106427cb6d66fcf897a73b2101861123320), scalers='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/scalers.dat' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:710)
 Loading surrogate contact model for shape 'ss-cube' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:682)
-Surrogate model loaded: shape='ss-cube', model='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/model.pt', scalers='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/scalers.dat' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:708)
+Surrogate model loaded: shape='ss-cube', run_id='run_031', model='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/model.pt' (sha256 a15655591c1cec19c9eb96bb44f3e106427cb6d66fcf897a73b2101861123320), scalers='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/scalers.dat' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:710)
 Loading surrogate contact model for shape 'ss-cube' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:682)
-Surrogate model loaded: shape='ss-cube', model='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/model.pt', scalers='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/scalers.dat' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:708)
+Surrogate model loaded: shape='ss-cube', run_id='run_031', model='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/model.pt' (sha256 a15655591c1cec19c9eb96bb44f3e106427cb6d66fcf897a73b2101861123320), scalers='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/scalers.dat' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:710)
 Loading surrogate contact model for shape 'ss-cube' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:682)
-Surrogate model loaded: shape='ss-cube', model='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/model.pt', scalers='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/scalers.dat' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:708)
-Setting up run at Wed Nov 18 12:20:45 2026
+Surrogate model loaded: shape='ss-cube', run_id='run_031', model='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/model.pt' (sha256 a15655591c1cec19c9eb96bb44f3e106427cb6d66fcf897a73b2101861123320), scalers='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/scalers.dat' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:710)
+Setting up run at Wed Dec  2 09:50:26 2026
 
 Memory usage per processor = 9.02745 Mbytes
     Step    Atoms             zc             ke           erot           epot           etot 
@@ -108,143 +108,143 @@ Memory usage per processor = 9.02745 Mbytes
     8000      125 0.06864478334 0.03849444 0 0.08417566557 0.1226701056 
     9000      125 0.06030628334 0.04871952562 0 0.07395057994 0.1226701056 
    10000      125 0.05098678334 0.0601475625 0 0.06252254307 0.1226701056 
-   11000      125 0.04262586988 0.04008063401 0.00124007542 0.05226997294 0.09359068237 
-   12000      125 0.03957121494 0.004879730556 0.002285326715 0.04852420232 0.05568925959 
-   13000      125 0.03952775566 0.003346987027 0.001475138357 0.04847091038 0.05329303576 
-   14000      125 0.03885377269 0.003257495291 0.001211743675 0.04764443876 0.05211367772 
-   15000      125 0.03762820057 0.003854142181 0.001005598465 0.04614158095 0.0510013216 
-   16000      125 0.03593680405 0.00487416449 0.0008814278976 0.04406750597 0.04982309836 
-   17000      125 0.03409809348 0.00569487721 0.0007427171539 0.04181278712 0.04825038149 
-   18000      125 0.03200768895 0.006416031273 0.0007378531231 0.03924942858 0.04640331298 
-   19000      125 0.02981736344 0.007003639335 0.0007325769594 0.03656354192 0.04429975821 
-   20000      125 0.02779528377 0.006177422722 0.0006738460636 0.03408396672 0.04093523551 
-   21000      125 0.0259926951 0.005302590022 0.0006171636673 0.03187354237 0.03779329606 
-   22000      125 0.02449089068 0.004852947561 0.0006333273772 0.03003195469 0.03551822963 
-   23000      125 0.02313427663 0.004008342268 0.0005603950842 0.02836840672 0.03293714407 
-   24000      125 0.02206074542 0.002892064533 0.0004750813615 0.02705198908 0.03041913497 
-   25000      125 0.02122608513 0.002225816158 0.0003834544443 0.02602848689 0.02863775749 
-   26000      125 0.02055485089 0.00145033072 0.0002603537757 0.02520538591 0.0269160704 
-   27000      125 0.02010213559 0.0008821737751 0.0002201871912 0.02465024377 0.02575260473 
-   28000      125 0.01975808875 0.000749853048 0.0001948320756 0.02422835634 0.02517304146 
-   29000      125 0.01946708167 0.000615071201 0.0001739448784 0.0238715089 0.02466052498 
-   30000      125 0.01921368266 0.0005068292441 0.0001409153755 0.02356077837 0.02420852298 
-Loop time of 1.73276 on 4 procs for 30000 steps with 125 atoms, finish time Wed Nov 18 12:20:47 2026
+   11000      125 0.04262589686 0.04008090033 0.001239297137 0.05227000602 0.09359020349 
+   12000      125 0.0395703672 0.004886433748 0.002277196206 0.04852316278 0.05568679273 
+   13000      125 0.03952570717 0.003353715684 0.001474102539 0.04846839842 0.05329621664 
+   14000      125 0.03884864167 0.003264747316 0.001203033675 0.04763814684 0.05210592784 
+   15000      125 0.03761950084 0.003911085184 0.001008837238 0.0461309129 0.05105083533 
+   16000      125 0.03592415994 0.004838976701 0.0008821851927 0.04405200113 0.04977316303 
+   17000      125 0.03407452192 0.005601775836 0.0007502935749 0.0417838825 0.04813595191 
+   18000      125 0.03200014583 0.006569227782 0.0007414297495 0.03924017882 0.04655083635 
+   19000      125 0.02984603143 0.006830937743 0.0007652677622 0.03659869604 0.04419490155 
+   20000      125 0.02791998596 0.006100237075 0.0007457487918 0.03423688278 0.04108286865 
+   21000      125 0.02620124818 0.005490619458 0.0005964994309 0.03212928058 0.03821639947 
+   22000      125 0.02464828856 0.005009641135 0.0005829959853 0.03022496384 0.03581760096 
+   23000      125 0.02322962761 0.004126166963 0.0005358302653 0.02848533086 0.03314732808 
+   24000      125 0.0220720432 0.002936657407 0.0004774609307 0.02706584297 0.03047996131 
+   25000      125 0.02123957113 0.00217437764 0.0003837195097 0.02604502409 0.02860312124 
+   26000      125 0.02050078831 0.001849503903 0.0003574242249 0.02513909167 0.0273460198 
+   27000      125 0.01990362691 0.001107177371 0.0002582353275 0.0244068225 0.02577223519 
+   28000      125 0.01946654799 0.0008145532614 0.0002155776198 0.02387085447 0.02490098536 
+   29000      125 0.01917639609 0.0004800683463 0.0001575916413 0.02351505571 0.02415271569 
+   30000      125 0.01894136553 0.000473974063 0.0001226487796 0.02322684948 0.02382347232 
+Loop time of 7.96448 on 4 procs for 30000 steps with 125 atoms, finish time Wed Dec  2 09:50:34 2026
 
 
-Pair  time (%) = 0.0220866 (1.27465)
-Neigh time (%) = 0.00140888 (0.0813085)
-Comm  time (%) = 0.0435356 (2.51251)
-Outpt time (%) = 0.00985674 (0.568847)
-Modfy time (%) = 0.745733 (43.0373)
-  Modify   time [0] (%) = 1.53557 (88.6201)
-  Modify   time [1] (%) = 0.0124439 (0.718154)
-  Modify   time [2] (%) = 1.42047 (81.9771)
-  Modify   time [3] (%) = 0.0144512 (0.834002)
-Other time (%) = 0.910137 (52.5253)
-Fix m1 property/global time (%) = 3.265e-07 (1.88428e-05)
-  [0] Fix m1 property/global time 3.44e-07
-  [1] Fix m1 property/global time 3.34e-07
-  [2] Fix m1 property/global time 3.1e-07
-  [3] Fix m1 property/global time 3.18e-07
-Fix m2 property/global time (%) = 3.675e-08 (2.1209e-06)
-  [0] Fix m2 property/global time 1.7e-08
-  [1] Fix m2 property/global time 2.1e-08
-  [2] Fix m2 property/global time 1.6e-08
-  [3] Fix m2 property/global time 9.3e-08
-Fix m3 property/global time (%) = 5.7e-08 (3.28955e-06)
-  [0] Fix m3 property/global time 2.5e-08
-  [1] Fix m3 property/global time 1.02e-07
-  [2] Fix m3 property/global time 1.6e-08
-  [3] Fix m3 property/global time 8.5e-08
-Fix m4 property/global time (%) = 5.875e-08 (3.39055e-06)
-  [0] Fix m4 property/global time 1.11e-07
-  [1] Fix m4 property/global time 1.9e-08
-  [2] Fix m4 property/global time 8.9e-08
-  [3] Fix m4 property/global time 1.6e-08
-Fix integrate nve/sphere time (%) = 0.0198189 (1.14378)
-  [0] Fix integrate nve/sphere time 0.0386459
-  [1] Fix integrate nve/sphere time 0.00334929
-  [2] Fix integrate nve/sphere time 0.0331483
-  [3] Fix integrate nve/sphere time 0.00413194
-Fix gravity gravity time (%) = 0.0022575 (0.130284)
-  [0] Fix gravity gravity time 0.00354567
-  [1] Fix gravity gravity time 0.000919042
-  [2] Fix gravity gravity time 0.00343857
-  [3] Fix gravity gravity time 0.00112672
-Fix wz0 wall/gran time (%) = 0.258974 (14.9458)
-  [0] Fix wz0 wall/gran time 0.532531
-  [1] Fix wz0 wall/gran time 0.00140556
-  [2] Fix wz0 wall/gran time 0.500261
-  [3] Fix wz0 wall/gran time 0.00169969
-Fix history_wz0 property/atom time (%) = 5.9595e-06 (0.000343931)
-  [0] Fix history_wz0 property/atom time 8.002e-06
-  [1] Fix history_wz0 property/atom time 5.245e-06
-  [2] Fix history_wz0 property/atom time 6.376e-06
-  [3] Fix history_wz0 property/atom time 4.215e-06
-Fix wz1 wall/gran time (%) = 0.00145715 (0.0840941)
-  [0] Fix wz1 wall/gran time 0.00155087
-  [1] Fix wz1 wall/gran time 0.00134148
-  [2] Fix wz1 wall/gran time 0.00154319
-  [3] Fix wz1 wall/gran time 0.00139305
-Fix history_wz1 property/atom time (%) = 3.398e-06 (0.000196104)
-  [0] Fix history_wz1 property/atom time 3.378e-06
-  [1] Fix history_wz1 property/atom time 3.247e-06
-  [2] Fix history_wz1 property/atom time 3.481e-06
-  [3] Fix history_wz1 property/atom time 3.486e-06
-Fix wx0 wall/gran time (%) = 0.145436 (8.39334)
-  [0] Fix wx0 wall/gran time 0.304826
-  [1] Fix wx0 wall/gran time 0.00135405
-  [2] Fix wx0 wall/gran time 0.273997
-  [3] Fix wx0 wall/gran time 0.00156727
-Fix history_wx0 property/atom time (%) = 3.228e-06 (0.000186293)
-  [0] Fix history_wx0 property/atom time 3.26e-06
-  [1] Fix history_wx0 property/atom time 3.472e-06
-  [2] Fix history_wx0 property/atom time 3.053e-06
-  [3] Fix history_wx0 property/atom time 3.127e-06
-Fix wx1 wall/gran time (%) = 0.150149 (8.66534)
-  [0] Fix wx1 wall/gran time 0.31066
-  [1] Fix wx1 wall/gran time 0.00135829
-  [2] Fix wx1 wall/gran time 0.287187
-  [3] Fix wx1 wall/gran time 0.00139155
-Fix history_wx1 property/atom time (%) = 3.28975e-06 (0.000189856)
-  [0] Fix history_wx1 property/atom time 3.57e-06
-  [1] Fix history_wx1 property/atom time 3.28e-06
-  [2] Fix history_wx1 property/atom time 3.176e-06
-  [3] Fix history_wx1 property/atom time 3.133e-06
-Fix wy0 wall/gran time (%) = 0.086494 (4.9917)
-  [0] Fix wy0 wall/gran time 0.341756
-  [1] Fix wy0 wall/gran time 0.00130294
-  [2] Fix wy0 wall/gran time 0.00152193
-  [3] Fix wy0 wall/gran time 0.00139495
-Fix history_wy0 property/atom time (%) = 3.18875e-06 (0.000184027)
-  [0] Fix history_wy0 property/atom time 3.262e-06
-  [1] Fix history_wy0 property/atom time 3.12e-06
-  [2] Fix history_wy0 property/atom time 3.19e-06
-  [3] Fix history_wy0 property/atom time 3.183e-06
-Fix wy1 wall/gran time (%) = 0.0808741 (4.66736)
-  [0] Fix wy1 wall/gran time 0.00164204
-  [1] Fix wy1 wall/gran time 0.00127603
-  [2] Fix wy1 wall/gran time 0.318964
-  [3] Fix wy1 wall/gran time 0.00161408
-Fix history_wy1 property/atom time (%) = 3.1775e-06 (0.000183378)
-  [0] Fix history_wy1 property/atom time 3.026e-06
-  [1] Fix history_wy1 property/atom time 3.089e-06
-  [2] Fix history_wy1 property/atom time 3.279e-06
-  [3] Fix history_wy1 property/atom time 3.316e-06
-Fix contacthistory contacthistory time (%) = 0.000248886 (0.0143636)
-  [0] Fix contacthistory contacthistory time 0.000388343
-  [1] Fix contacthistory contacthistory time 0.000115261
-  [2] Fix contacthistory contacthistory time 0.000380937
-  [3] Fix contacthistory contacthistory time 0.000111005
+Pair  time (%) = 0.0208067 (0.261244)
+Neigh time (%) = 0.00133523 (0.0167648)
+Comm  time (%) = 0.0473151 (0.594077)
+Outpt time (%) = 0.0126221 (0.158479)
+Modfy time (%) = 3.66007 (45.955)
+  Modify   time [0] (%) = 7.66465 (96.2354)
+  Modify   time [1] (%) = 0.0124333 (0.156109)
+  Modify   time [2] (%) = 6.9524 (87.2926)
+  Modify   time [3] (%) = 0.0108064 (0.135682)
+Other time (%) = 4.22233 (53.0145)
+Fix m1 property/global time (%) = 2.8825e-07 (3.61919e-06)
+  [0] Fix m1 property/global time 2.93e-07
+  [1] Fix m1 property/global time 2.55e-07
+  [2] Fix m1 property/global time 3.11e-07
+  [3] Fix m1 property/global time 2.94e-07
+Fix m2 property/global time (%) = 1.575e-08 (1.97753e-07)
+  [0] Fix m2 property/global time 2.1e-08
+  [1] Fix m2 property/global time 1.4e-08
+  [2] Fix m2 property/global time 1.4e-08
+  [3] Fix m2 property/global time 1.4e-08
+Fix m3 property/global time (%) = 5.95e-08 (7.47067e-07)
+  [0] Fix m3 property/global time 8.3e-08
+  [1] Fix m3 property/global time 1.5e-08
+  [2] Fix m3 property/global time 1.5e-08
+  [3] Fix m3 property/global time 1.25e-07
+Fix m4 property/global time (%) = 3.55e-08 (4.45729e-07)
+  [0] Fix m4 property/global time 2.3e-08
+  [1] Fix m4 property/global time 8.4e-08
+  [2] Fix m4 property/global time 2.1e-08
+  [3] Fix m4 property/global time 1.4e-08
+Fix integrate nve/sphere time (%) = 0.0171733 (0.215623)
+  [0] Fix integrate nve/sphere time 0.0299649
+  [1] Fix integrate nve/sphere time 0.00366251
+  [2] Fix integrate nve/sphere time 0.0321358
+  [3] Fix integrate nve/sphere time 0.00292989
+Fix gravity gravity time (%) = 0.00244454 (0.030693)
+  [0] Fix gravity gravity time 0.00344371
+  [1] Fix gravity gravity time 0.00105398
+  [2] Fix gravity gravity time 0.00448404
+  [3] Fix gravity gravity time 0.000796417
+Fix wz0 wall/gran time (%) = 1.1729 (14.7267)
+  [0] Fix wz0 wall/gran time 2.33483
+  [1] Fix wz0 wall/gran time 0.00131902
+  [2] Fix wz0 wall/gran time 2.35421
+  [3] Fix wz0 wall/gran time 0.00125117
+Fix history_wz0 property/atom time (%) = 1.17303e-05 (0.000147282)
+  [0] Fix history_wz0 property/atom time 1.3416e-05
+  [1] Fix history_wz0 property/atom time 5.536e-06
+  [2] Fix history_wz0 property/atom time 2.3483e-05
+  [3] Fix history_wz0 property/atom time 4.486e-06
+Fix wz1 wall/gran time (%) = 0.00144635 (0.01816)
+  [0] Fix wz1 wall/gran time 0.00173431
+  [1] Fix wz1 wall/gran time 0.00123959
+  [2] Fix wz1 wall/gran time 0.00166488
+  [3] Fix wz1 wall/gran time 0.00114663
+Fix history_wz1 property/atom time (%) = 3.1535e-06 (3.95946e-05)
+  [0] Fix history_wz1 property/atom time 2.851e-06
+  [1] Fix history_wz1 property/atom time 3.413e-06
+  [2] Fix history_wz1 property/atom time 3.392e-06
+  [3] Fix history_wz1 property/atom time 2.958e-06
+Fix wx0 wall/gran time (%) = 0.738654 (9.27436)
+  [0] Fix wx0 wall/gran time 1.70024
+  [1] Fix wx0 wall/gran time 0.00127084
+  [2] Fix wx0 wall/gran time 1.25197
+  [3] Fix wx0 wall/gran time 0.0011362
+Fix history_wx0 property/atom time (%) = 4.02625e-06 (5.05526e-05)
+  [0] Fix history_wx0 property/atom time 6.993e-06
+  [1] Fix history_wx0 property/atom time 3.61e-06
+  [2] Fix history_wx0 property/atom time 2.764e-06
+  [3] Fix history_wx0 property/atom time 2.738e-06
+Fix wx1 wall/gran time (%) = 0.852396 (10.7025)
+  [0] Fix wx1 wall/gran time 1.75108
+  [1] Fix wx1 wall/gran time 0.00125827
+  [2] Fix wx1 wall/gran time 1.65607
+  [3] Fix wx1 wall/gran time 0.00116516
+Fix history_wx1 property/atom time (%) = 4.20275e-06 (5.27687e-05)
+  [0] Fix history_wx1 property/atom time 6.654e-06
+  [1] Fix history_wx1 property/atom time 3.008e-06
+  [2] Fix history_wx1 property/atom time 4.518e-06
+  [3] Fix history_wx1 property/atom time 2.631e-06
+Fix wy0 wall/gran time (%) = 0.461309 (5.79208)
+  [0] Fix wy0 wall/gran time 1.84123
+  [1] Fix wy0 wall/gran time 0.00121427
+  [2] Fix wy0 wall/gran time 0.00166829
+  [3] Fix wy0 wall/gran time 0.0011173
+Fix history_wy0 property/atom time (%) = 3.41125e-06 (4.28308e-05)
+  [0] Fix history_wy0 property/atom time 3.526e-06
+  [1] Fix history_wy0 property/atom time 2.97e-06
+  [2] Fix history_wy0 property/atom time 4.008e-06
+  [3] Fix history_wy0 property/atom time 3.141e-06
+Fix wy1 wall/gran time (%) = 0.413444 (5.19109)
+  [0] Fix wy1 wall/gran time 0.00165377
+  [1] Fix wy1 wall/gran time 0.00127094
+  [2] Fix wy1 wall/gran time 1.6497
+  [3] Fix wy1 wall/gran time 0.00115262
+Fix history_wy1 property/atom time (%) = 3.5295e-06 (4.43155e-05)
+  [0] Fix history_wy1 property/atom time 5.252e-06
+  [1] Fix history_wy1 property/atom time 3.227e-06
+  [2] Fix history_wy1 property/atom time 2.996e-06
+  [3] Fix history_wy1 property/atom time 2.643e-06
+Fix contacthistory contacthistory time (%) = 0.00027466 (0.00344856)
+  [0] Fix contacthistory contacthistory time 0.000419746
+  [1] Fix contacthistory contacthistory time 0.000121753
+  [2] Fix contacthistory contacthistory time 0.000465176
+  [3] Fix contacthistory contacthistory time 9.1964e-05
 
 Nlocal:    31.25 ave 63 max 0 min
 Histogram: 2 0 0 0 0 0 0 0 0 2
-Nghost:    10 ave 20 max 0 min
+Nghost:    10.5 ave 22 max 0 min
 Histogram: 2 0 0 0 0 0 0 0 0 2
-Neighs:    85.5 ave 175 max 0 min
-Histogram: 2 0 0 0 0 0 0 0 0 2
+Neighs:    84.5 ave 179 max 0 min
+Histogram: 2 0 0 0 0 0 0 0 1 1
 
-Total # of neighbors = 342
-Ave neighs/atom = 2.736
-Neighbor list builds = 188
+Total # of neighbors = 338
+Ave neighs/atom = 2.704
+Neighbor list builds = 184
 Dangerous builds = 0

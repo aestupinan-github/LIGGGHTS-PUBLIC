@@ -4,7 +4,7 @@
 # This tests the L-rescaling capability: overlap should scale as overlap_phys = overlap_unit * L_actual
 # Expected: Same contact behavior as test_01, but scaled down by 100x
 # 
-# Model: run_029 (ss-cube-walls, 84.7% accuracy)
+# Model: run_031 (ss-cube-walls: signed distance + contact point; until tag stopgap-baseline run_029)
 # Shape: ss-cube with L_actual = 0.01 m (100x smaller than training scale)
 # 
 # Physics:

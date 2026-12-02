@@ -301,7 +301,7 @@ class Atom : protected Pointers {
   std::vector<int> surrogate_shape_keys;           ///< Parallel vector of shape keys
   int surrogate_shape_current_key;                 ///< Counter for next shape registration
   /// Per-shape inertia factor k_I (I = k_I * m * L^2), indexed by shape key (Spec 04 R04.2e).
-  /// Filled at shape registration from the shape geometry layer (scalers.dat h_exact_method).
+  /// Filled at shape registration from the shape geometry layer (scalers.dat h_method).
   std::vector<double> surrogate_shape_inertia_factor;
   /// Per-shape bounding (circumscribed) radius / L, indexed by shape key (Spec 03 R03.11);
   /// atom->radius = this * characteristic_length for surrogate particles.

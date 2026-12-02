@@ -1,3 +1,5 @@
+> **Obsolete (2026-12-02):** the contact point was delivered as run_031 and is integrated (Spec 04 R04.2b-i).
+
 # Request to the surrogate (training) team: contact point output
 
 **From:** LIGGGHTS integration (branch `surrogate-shape-dev`) · **Date:** 2026-11-17

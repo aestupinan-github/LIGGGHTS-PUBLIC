@@ -2,8 +2,8 @@
 # a floor inside a box (6 primitive walls). First test with many surrogate particles and several
 # processors.
 #
-# Contact model status (2026-11-18):
-#   cube-wall : surrogate (run_029), contact point STOPGAP (Spec 04 R04.2b)
+# Contact model status (2026-12-02):
+#   cube-wall : surrogate run_031: signed distance + contact point from the model (Spec 04 R04.2b-i)
 #   cube-cube : PLACEHOLDER -- there is no surrogate pair model yet (Spec 04 R04.7, needs a
 #               cube-cube model from the surrogate team). pair_style gran uses 'surface default',
 #               i.e. cubes collide with each other as SPHERES of the bounding radius 0.866 L.

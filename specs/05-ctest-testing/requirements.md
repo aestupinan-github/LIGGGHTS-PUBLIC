@@ -60,15 +60,19 @@ The project currently has no automated testing. The CI workflow runs `ctest` but
 - RF-13: IF a test fails, THEN THE SYSTEM SHALL provide sufficient diagnostic output to identify the cause.
 - RF-14: THE SYSTEM SHALL support regression tests for critical existing functionality.
 - RF-15: (Surrogate) THE SYSTEM SHALL include unit tests for quaternion canonicalization (q and −q map to the same canonical form).
-- RF-16: (Surrogate) THE SYSTEM SHALL include unit tests for the run_029 denormalization
-  `sd = out·y_scale + y_mean − h_exact(q)` (Spec 00 R00.3) — the earlier "10^x − eps" item was the
-  wrong contract (superseded 2026-11-17).
-- RF-17: (Surrogate) THE SYSTEM SHALL include unit tests for the exact cube geometry: `h_exact`
-  (support height) and the contact-point stopgap (lever arm table of Spec 04 R04.2b), and for
-  nondimensional rescaling (sd_phys(L, z) = L·sd_unit(z/L)).
-- RF-18: (Surrogate) THE SYSTEM SHALL include a test that loads the run_029 model (option4) and
-  reproduces the Python reference signed distances at fixed inputs (Spec 00 verification table).
-  (run_030/option1 is not implemented in LIGGGHTS and is out of scope.)
+- RF-16: (Surrogate, revised 2026-12-02 for run_031) THE SYSTEM SHALL include unit tests for the
+  world → wall-frame rotation (Spec 00 RF-9): R(Q) d = −e_z for floor, side walls, ceiling and a
+  generic direction; Q = identity for the floor. (Until tag `stopgap-baseline`: run_029
+  denormalization.)
+- RF-17: (Surrogate, revised 2026-12-02) THE SYSTEM SHALL test, through the LIGGGHTS query path
+  (`SurrogateContactModel::query_batch`), the lever-arm table of Spec 04 R04.2b, the contact
+  point on the wall plane, zero contact point for a gap, nondimensional rescaling
+  (sd_phys = L·sd_unit, x_c − x = L·cp), and that the same contact seen from another wall gives
+  the same signed distance and a contact point rotated with the wall. (Until the tag: h_exact and
+  the contact-point stopgap.)
+- RF-18: (Surrogate, revised 2026-12-02) THE SYSTEM SHALL include a test that loads run_031 and
+  reproduces the `ref` rows of its `scalers.dat` (tolerance 1e-6) and checks the v2 record fields.
+  (Until the tag: run_029 vs Python reference.)
 - RF-19: (Surrogate) THE SYSTEM SHALL include regression tests that run the surrogate test cases
   and compare key metrics (first-impact restitution, post-impact spin, energy never above E₀,
   particle not lost) with the frozen `test_cases/surrogate_contact/reference/` results.

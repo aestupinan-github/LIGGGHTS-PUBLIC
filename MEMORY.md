@@ -51,13 +51,30 @@ Generated high-level documentation (session reports, analyses, QA reviews, hando
 
 **Status:** RESOLVED ✅
 
-## ▶ BASELINE MARK (2026-12-02): git tag `stopgap-baseline`
+## ▶ RESUME HERE (2026-12-02) — cube–wall contact complete with run_031
 
-All results up to this tag used run_029 + the LIGGGHTS STOPGAP contact point (Spec 04 R04.2b) and
-are OK (numerical verification): `DOCUMENTATION.md/STOPGAP_BASELINE_20261202.md`. Next: replace the
-STOPGAP by the run_031 contact point (delivered 2026-12-01) and compare against this baseline.
+**State:** cube–wall contact uses **run_031** (delivered 2026-12-01): signed distance AND contact
+point from ONE model call per step and wall (Constitution rule 1 satisfied; the LIGGGHTS STOPGAP
+is removed). Spec 00 R00.11–R00.15 (contract), Spec 04 R04.2b-i (integration + acceptance).
+- **Baseline mark:** git tag `stopgap-baseline` = run_029 + LIGGGHTS STOPGAP, results OK
+  (`DOCUMENTATION.md/STOPGAP_BASELINE_20261202.md`). Go back there if run_031 must be abandoned.
+- **Contract facts (verified from the TorchScript code, not the guide):** input `[B,5]` float64
+  `[position_z, qw, qx, qy, qz]`, position_z = centre height / L (as run_029); orientation in the
+  model's wall frame (wall below, centre→wall = −e_z) → LIGGGHTS rotates q by `Q(d)`
+  (`wall_frame_rotation`) and the contact point back with `R(Q)^T`; output = tuple of 4 tensors
+  `(sd, cp_x, cp_y, cp_z)`, units of L, cp relative to the centre, `cp_z = −position_z`.
+  `scalers.dat` format `ss_model_record_v2` only (v1 rejected with a pointer to the tag).
+- **Acceptance vs baseline:** onset/contact steps identical, v_z ≤ 0.32 %, ‖ω‖ ≤ 0.01 %,
+  restitution identical, no energy gain; 125 cubes OK incl. MPI. References regenerated.
+- **Cost:** run_031 ≈ 92 µs/call (run_029 15 µs); 125 cubes wall contact 1.59 → 9.63 s. User:
+  performance not critical now (accuracy first). Report §3.9.
+- **Guide errors** (position_z meaning, tuple output, cp_z sign, floor-only frame, timings):
+  `DOCUMENTATION.md/NOTE_SURROGATE_TEAM_RUN031_20261202.md` (draft, NOT sent).
+- **Tests:** ctest 11/11 (unit geometry 46 checks, model 221 checks incl. ref rows and other walls).
+- **Next (needs user approval, "Phase B"):** cube–cube contact (Spec 04 R04.7) — needs a model from
+  the surrogate team; then remove the sphere placeholder + `pair_gran_base.h` PLACEHOLDER fix.
 
-## ▶ RESUME HERE (2026-11-18) — current state, open items, next steps
+## (previous) RESUME HERE (2026-11-18) — state before run_031
 
 **State:** surrogate cube–wall contact works for face, edge, corner and spinning cases
 (L = 1 m and 1 cm); verified against a superquadric reference. Branch `surrogate-shape-dev`,
@@ -80,8 +97,7 @@ Known model differences to state in a publication: Hertz reff = L/2 for the surr
 curvature-based reff for SQ; contact-point definition (stopgap) for near-edge/face contacts.
 
 **Open (mandatory / bugs):**
-1. Contact point must come from the surrogate model (Spec 04 R04.2b). LIGGGHTS runs a cube-only
-   stopgap. Request drafted, **not sent**: `DOCUMENTATION.md/REQUEST_SURROGATE_TEAM_CONTACT_POINT_20261117.md`.
+1. ~~Contact point must come from the surrogate model (Spec 04 R04.2b).~~ DONE 2026-12-02 (run_031).
 2. Restart files unsupported for surrogate — `.scratch/surrogate-restart/issues/01-restart-not-supported.md`.
 3. `.gitignore` ignores itself → ignore rules (output/, log.liggghts) are local only.
 

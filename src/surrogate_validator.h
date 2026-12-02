@@ -143,71 +143,34 @@ public:
   }
   
   /* ====================================================================
-     Model Output Validation (Spec 04, R04.3)
+     Model Output Validation (Spec 00 RF-12, Spec 04 R04.3)
   ==================================================================== */
-  
+
   /**
-   * @brief Validate raw model output (scaled residual)
+   * @brief Validate one model result (run_031): signed distance and contact point finite
    *
-   * @param raw_output    Raw network output
-   * @param z_unit        Input z_unit (for diagnostic)
-   * @param particle_id   Particle ID (for messages)
+   * The model returns sd = NaN for an invalid input; inputs are validated before the call, so
+   * any non-finite value here is a model failure.
    *
-   * @throws FLERR if raw_output is NaN or Inf
+   * @param sd          signed distance (unit cube)
+   * @param cp          contact point (unit cube, wall frame)
+   * @param z_unit      model input position_z (for the message)
+   * @param particle_id particle ID (for the message)
+   *
+   * @throws FLERR if any value is NaN or Inf
    */
-  void validate_model_output(double raw_output, double z_unit, int particle_id)
+  void validate_model_result(double sd, const double cp[3], double z_unit, int particle_id)
   {
-    if (!SurrogateInterface::is_finite(raw_output)) {
+    if (!SurrogateInterface::is_finite(sd) || !SurrogateInterface::is_finite(cp[0]) ||
+        !SurrogateInterface::is_finite(cp[1]) || !SurrogateInterface::is_finite(cp[2])) {
       char msg[512];
       snprintf(msg, 512,
-        "Surrogate inference produced NaN/Inf at particle %d with z_unit=%g",
-        particle_id, z_unit);
+        "Surrogate produced invalid output (NaN/Inf) at particle %d, z_unit=%g: sd=%g cp=(%g, %g, %g)",
+        particle_id, z_unit, sd, cp[0], cp[1], cp[2]);
       error->one(FLERR, msg);
     }
   }
-  
-  /**
-   * @brief Validate denormalized signed distance (unit cube)
-   * 
-   * Check for NaN/Inf after denormalization
-   * 
-   * @param overlap_unit  Denormalized signed distance sd_unit
-   * @param particle_id   Particle ID (for error message)
-   * 
-   * @throws FLERR if overlap_unit is NaN or Inf
-   */
-  void validate_denormalized_overlap(double overlap_unit, int particle_id)
-  {
-    if (!SurrogateInterface::is_finite(overlap_unit)) {
-      char msg[512];
-      snprintf(msg, 512,
-        "Overflow/underflow in denormalization at particle %d: overlap_unit=%g",
-        particle_id, overlap_unit);
-      error->one(FLERR, msg);
-    }
-  }
-  
-  /**
-   * @brief Validate physical overlap
-   * 
-   * Check for NaN/Inf after physical rescaling
-   * 
-   * @param overlap_phys  Physical overlap
-   * @param particle_id   Particle ID (for error message)
-   * 
-   * @throws FLERR if overlap_phys is NaN or Inf
-   */
-  void validate_physical_overlap(double overlap_phys, int particle_id)
-  {
-    if (!SurrogateInterface::is_finite(overlap_phys)) {
-      char msg[512];
-      snprintf(msg, 512,
-        "Invalid physical overlap at particle %d: overlap_phys=%g",
-        particle_id, overlap_phys);
-      error->one(FLERR, msg);
-    }
-  }
-  
+
   /* ====================================================================
      Composite Validation Pipelines
   ==================================================================== */
@@ -241,51 +204,10 @@ public:
     validate_z_unit(z_unit, particle_id);
     
     validate_quaternion(quat_input, particle_id);
-    // Note: Don't canonicalize here; just validate
-    // Canonicalization happens in prepare_input_tensor
+    // only validated here; rotation to the wall frame and canonicalization are done by
+    // SurrogateContactModel::query_batch
   }
   
-  /**
-   * @brief Full output pipeline: raw output -> physical signed distance
-   *
-   * sd_unit = (raw*y_scale + y_mean) - h_unit ;  sd_phys = sd_unit * L_actual
-   * (run_029 option4 residual model; see SurrogateInterface::denormalize_signed_distance)
-   *
-   * @param raw_output    Raw network output (scaled residual)
-   * @param z_unit        Input z_unit (for diagnostic)
-   * @param y_mean        Scaler mean
-   * @param y_scale       Scaler scale
-   * @param h_unit        Exact support height h(q) for the unit cube
-   * @param L_actual      Characteristic length
-   * @param particle_id   Particle ID (for error messages)
-   * @param sd_unit_out   Output: dimensionless signed distance
-   *
-   * @return sd_phys      Physical signed distance (>0 gap, <0 penetration)
-   *
-   * @throws FLERR if any value is NaN/Inf
-   */
-  double validate_outputs_from_surrogate(
-    double raw_output,
-    double z_unit,
-    double y_mean,
-    double y_scale,
-    double h_unit,
-    double L_actual,
-    int particle_id,
-    double &sd_unit_out)
-  {
-    validate_model_output(raw_output, z_unit, particle_id);
-    
-    double sd_unit = SurrogateInterface::denormalize_signed_distance(
-      raw_output, y_mean, y_scale, h_unit);
-    validate_denormalized_overlap(sd_unit, particle_id);
-    
-    double sd_phys = SurrogateInterface::rescale_to_physical(sd_unit, L_actual);
-    validate_physical_overlap(sd_phys, particle_id);
-    
-    sd_unit_out = sd_unit;
-    return sd_phys;
-  }
 };
 
 } // namespace LAMMPS_NS

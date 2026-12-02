@@ -1,8 +1,8 @@
 # test_05c_cube_1cm_spin_h010.in: Surrogate cube (L = 1 cm) dropped on a plane -- Spinning, generic tilt, centre height 0.10 m
 #
-# Spec 04 R04.2b-e (tilted / rotating cubes). Contact point: STOPGAP (Spec 04
-# R04.2b), computed in LIGGGHTS from the exact cube geometry; MUST later come
-# from the surrogate model output.
+# Spec 04 R04.2b-e (tilted / rotating cubes). Signed distance and contact point
+# from the surrogate run_031 (same call, Spec 04 R04.2b-i). Until tag
+# stopgap-baseline: run_029 + LIGGGHTS STOPGAP contact point.
 #
 # Orientation set with 'set ... quat_direct qw qx qy qz' (normalized by LIGGGHTS).
 # Rotational energy: compute erotate/surrogate (I = m L^2 / 6 for the cube).

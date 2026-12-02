@@ -1,15 +1,47 @@
-format ss_model_record_v1
-run_id run_029
-model_type option4
+# ss_cube-wall contact surrogate: plain-text record (spec 08, v2)
+# Outputs are final canonical values in this order: sd cp_x cp_y cp_z.
+# The consumer applies exactly cp_actual = cp_canonical * L_actual.
+format ss_model_record_v2
+run_id run_031
+model_family geometric_baseline
+concept_proof false
+concept_proof_note none
+model_sha256 a15655591c1cec19c9eb96bb44f3e106427cb6d66fcf897a73b2101861123320
+inputs position_z qw qx qy qz
 input_dtype float64
 input_units canonical_L1
-y_mean 0.74250850860714912
-y_scale 0.13142255689813576
-r_circ 0.866025403784
-z_prefilter 1.0
-sd_too_deep -0.1
-h_exact_method analytical_rotation_matrix
-network_input_dim 5
+outputs sd cp_x cp_y cp_z
+output_dtype float64 float64 float64 float64
+output_units canonical_L1 canonical_L1 canonical_L1 canonical_L1
+sd_model option4_residual
+sd_model_sha256 1342372791d3dada97bd9f0c74f2d485c7b406992de8dc2d7e74da5586bcd94c
+h_method analytical_rotation_matrix
+contact_point_definition liggghts_penetration_weighted_vertex_mean_v1
+contact_point_frame wall_frame_relative_to_center
+contact_point_plane actual_wall
+contact_point_actual_conversion cp_canonical_times_L_actual
+contact_point_no_contact zeros
+contact_point_reference exact_sd
+contact_point_uses_exact_geometry true
+contact_point_z_source position_z
+cp_mean_internal none
+cp_scale_internal none
+r_circ 0.8660254037844386
+z_prefilter 0.96602540378443857
+sd_too_deep -0.10000000000000001
 ref_eval one_row_per_call_float64_cpu
 ref_sd_tol 1e-14
-n_ref 0
+ref_cp_tol 1e-13
+n_ref 11
+# ref columns: position_z qw qx qy qz sd cp_x cp_y cp_z
+ref 0.59999999999999998 1 0 0 0 0.10001319746317572 0 0 0
+ref 0.40000000000000002 1 0 0 0 -0.098499628708032805 0 0 -0.40000000000000002
+ref 0.40000000000000002 0.96592582628906831 0.25881904510252074 0 0 -0.28160755334767656 0 -0.18301270189221938 -0.40000000000000002
+ref 0.40000000000000002 0.90000000000000002 0.29999999999999999 0.20000000000000001 0.10000000000000001 -0.42487510865024075 0.075104264479786131 -0.038198494889487282 -0.40000000000000002
+ref 0.5 0.59999999999999998 0.20000000000000001 0.29999999999999999 0.69999999999999996 -0.24501274964728637 0.022459304925837538 0.04688370706219995 -0.5
+ref 0.5 -0.59999999999999998 -0.20000000000000001 -0.29999999999999999 -0.69999999999999996 -0.24501274964728637 0.022459304925837538 0.04688370706219995 -0.5
+ref 0.5 1.2 0.40000000000000002 0.59999999999999998 1.3999999999999999 -0.24501274964728637 0.022459304925837538 0.04688370706219995 -0.5
+ref 1.2 1 0 0 0 0.33397459621556136 0 0 0
+ref 0.10000000000000001 1 0 0 0 -0.35287731270823619 0 0 -0.10000000000000001
+ref 0.5 1 0 0 0 -6.8573434178431647e-05 0 0 -0.5
+ref 0.5 0 0 0 0 nan 0 0 0

@@ -3,7 +3,7 @@
 # Purpose: Test surrogate contact model with trained characteristic length (L=1m)
 # Expected: Cube should fall, contact with plane via surrogate model, bounce back
 # 
-# Model: run_029 (ss-cube-walls, 84.7% accuracy)
+# Model: run_031 (ss-cube-walls: signed distance + contact point; until tag stopgap-baseline run_029)
 # Shape: ss-cube with L_actual = 1.0 m (matches training scale)
 # 
 # Physics:

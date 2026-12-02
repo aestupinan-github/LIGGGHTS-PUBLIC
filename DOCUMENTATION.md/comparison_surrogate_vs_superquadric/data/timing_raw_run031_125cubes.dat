@@ -1,0 +1,8 @@
+# Transition run_029+STOPGAP -> run_031, 125 cubes (Spec 06), serial, 30 000 steps, no dumps, 1 core
+# columns: model rep loop_s wall_s(6 fixes) pair_s integrate_s
+run029_stopgap 1 1.73535 1.58805 0.062099 0.0599581
+run031 1 9.70456 9.54301 0.0663113 0.062449
+run029_stopgap 2 1.73528 1.58748 0.060459 0.0619709
+run031 2 9.68726 9.52195 0.068301 0.0618408
+run029_stopgap 3 1.72992 1.58433 0.0604756 0.0595549
+run031 3 10.0008 9.83784 0.067392 0.0620402

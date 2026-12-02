@@ -23,9 +23,12 @@ IF(ENABLE_SURROGATE)
   TARGET_INCLUDE_DIRECTORIES(test_surrogate_geometry PRIVATE ${REPO}/src unit)
   ADD_TEST(NAME surrogate_geometry COMMAND test_surrogate_geometry)
 
-  ADD_EXECUTABLE(test_surrogate_model unit/test_surrogate_model.cpp ${REPO}/src/scaler_parser.cpp)
+  # exercises SurrogateContactModel::query_batch (the path LIGGGHTS uses): needs the surrogate
+  # code enabled and the LIGGGHTS library (Error class, MPI)
+  ADD_EXECUTABLE(test_surrogate_model unit/test_surrogate_model.cpp)
   TARGET_INCLUDE_DIRECTORIES(test_surrogate_model PRIVATE ${REPO}/src unit ${TORCH_INCLUDE_DIRS})
-  TARGET_LINK_LIBRARIES(test_surrogate_model PRIVATE torch torch_cpu c10)
+  TARGET_COMPILE_DEFINITIONS(test_surrogate_model PRIVATE SURROGATE_ACTIVE_FLAG)
+  TARGET_LINK_LIBRARIES(test_surrogate_model PRIVATE liggghts_static torch torch_cpu c10)
   ADD_TEST(NAME surrogate_model COMMAND test_surrogate_model ${REPO}/SS_models/ss-cube-walls)
   SET_TESTS_PROPERTIES(surrogate_geometry surrogate_model PROPERTIES LABELS "unit;surrogate")
 

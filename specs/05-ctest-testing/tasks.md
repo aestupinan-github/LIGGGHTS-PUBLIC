@@ -36,6 +36,7 @@ Completed (2026-11-18) — 10 tests in surrogate builds, 1 in default builds; T8
 - [x] **T10. Surrogate unit tests** (geometry, canonicalization, denormalization, rescaling). RF-15, RF-16, RF-17
   - Done when: `ctest -R surrogate_geometry` passes; a deliberate wrong value makes it fail with expected/actual output.
 - [x] **T11. Surrogate model unit test** (run_029 vs Python reference). RF-18
+  - Revised 2026-12-02: run_031 (`ref` rows, query_batch path, other walls); geometry test now wall-frame rotation. 46 + 221 checks pass.
   - Done when: `ctest -R surrogate_model` passes within 2e-4.
 - [x] **T12. Surrogate regression tests** (test_02, 03, 03b, 04, 05c vs reference metrics). RF-19
   - Done when: all pass with the current binary; each fails if a key metric is perturbed.

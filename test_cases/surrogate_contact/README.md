@@ -22,9 +22,9 @@ Test suite for Spec 04 (Contact Models) validation. These tests verify that the 
 5. Cube bounces back (Hertz elastic contact)
 
 **Model Used:**
-- run_029 (ss-cube-walls, 84.7% accuracy on training set)
-- Input: z_unit = cube centre distance to wall / L (training range [0.40, 0.966]), quaternion [qw, qx, qy, qz]
-- Output: scaled residual; sd = out*y_scale + y_mean - h_exact(q), sd_phys = sd * L (Spec 00 R00.3)
+- run_031 (ss-cube-walls, since 2026-12-02; before: run_029 + LIGGGHTS STOPGAP contact point, tag `stopgap-baseline`)
+- Input: position_z = cube centre distance to wall / L (training range [0.40, 0.966]), quaternion [qw, qx, qy, qz] in the wall frame
+- Output: signed distance sd and contact point cp (units of L, wall frame); sd_phys = sd * L, x_c = x + L R(Q)^T cp (Spec 00 R00.11-R00.13)
 
 **Physics Model:**
 - Hertz normal contact (elastic)
@@ -53,7 +53,7 @@ Test suite for Spec 04 (Contact Models) validation. These tests verify that the 
 5. Cube bounces back with much smaller accelerations
 
 **Model Used:**
-- Same run_029 model as test_01, but applied with L_actual = 0.01 m
+- Same model as test_01 (run_031), applied with L_actual = 0.01 m
 - Denormalization: overlap_phys = overlap_unit * L_actual
 - Input scaling: z_unit = z_phys / L_actual (computed from wall distance)
 

@@ -3,7 +3,7 @@
 # Purpose: Test surrogate contact model stability with smaller timestep (dt=0.00005)
 # Expected: Test if particle survives contact longer with finer time integration
 # 
-# Model: run_029 (ss-cube-walls, 84.7% accuracy)
+# Model: run_031 (ss-cube-walls: signed distance + contact point; until tag stopgap-baseline run_029)
 # Shape: ss-cube with L_actual = 1.0 m (matches training scale)
 
 # ===== Simulation Control =====

@@ -11,6 +11,69 @@
 > directly (see "Verification evidence" at the end). It matches the training team's
 > `HANDOFF_TO_LIGGGHTS_C++_CORRECTIONS_20261105.md`.
 
+> **Revision 2026-12-02 (run_031) — supersedes R00.1–R00.4 and R00.7 below.** The model is now
+> run_031 (`geometric_baseline`, delivered 2026-12-01), which returns the signed distance **and**
+> the contact point from one call. The run_029 contract below is kept for history only; it is
+> reproducible at git tag `stopgap-baseline`. The new contract (R00.11–R00.15) was verified by
+> reading the TorchScript code of `run_031/model.pt` and evaluating it (Python and LibTorch C++)
+> on the 11 reference rows of its `scalers.dat` (max deviation 3.1e-8, see "Verification
+> evidence (2026-12-02)"). Where the delivered integration guide disagrees with the model code,
+> the model code is authoritative (differences listed in
+> `DOCUMENTATION.md/NOTE_SURROGATE_TEAM_RUN031_20261202.md`).
+
+### R00.11: run_031 Input
+
+- Signature: `forward(x: Tensor[B,5] float64) -> (sd[B], cp_x[B], cp_y[B], cp_z[B])` (a tuple of
+  four float64 tensors, not one [B,4] tensor).
+- `x[:,0] = position_z` = distance from the **cube centre** to the wall plane / L_actual (same
+  meaning as `z_unit` of run_029; not a gap, not a penetration depth). Training rows:
+  `position_z ∈ [0.400, 0.966]`.
+- `x[:,1:5] = (qw, qx, qy, qz)`: body-to-**wall-frame** orientation. The model's wall frame has
+  the wall plane at depth `position_z` below the centre with outward normal +z, i.e. the
+  direction centre → wall is −e_z (floor). The model normalizes and canonicalizes internally.
+- RF-9: WHEN the wall is not a floor (direction centre → wall `d ≠ −e_z`), THE SYSTEM SHALL
+  rotate the particle orientation into the wall frame, `q_wall = Q(d) ⊗ q`, where `Q(d)` is the
+  rotation with `R(Q) d = −e_z` (Q = identity for the floor), before calling the model.
+- RF-10: THE SYSTEM SHALL canonicalize (qw ≥ 0, rule 10) and normalize `q_wall` before the call.
+
+### R00.12: run_031 Output
+
+- `sd`: signed distance of the unit cube, > 0 gap, < 0 penetration (same sign as LIGGGHTS
+  `deltan`). Computed inside the model as `residual(run_029 network) − h_exact(q_wall)`; WHEN
+  `position_z > z_prefilter` the model returns `position_z − r_circ`.
+- `cp = (cp_x, cp_y, cp_z)`: contact point **relative to the cube centre, in the wall frame, units
+  of L**, on the wall plane (`cp_z = −position_z`); definition
+  `liggghts_penetration_weighted_vertex_mean_v1` (same definition as the former LIGGGHTS STOPGAP,
+  evaluated with the model's sd). Zero WHEN `sd ≥ 0` or the input is invalid.
+- `sd = NaN` for a non-finite input or a zero quaternion.
+
+### R00.13: Physical Quantities
+
+```
+sd_phys    = sd · L_actual                       (LIGGGHTS deltan)
+x_contact  = x_centre + L_actual · R(Q)^T · cp   (world frame)
+```
+No other post-processing (Constitution rule 1: overlap and contact point from the same call).
+
+### R00.14: Scaler File Format v2
+
+`scalers.dat` with `format ss_model_record_v2` (only v2 is accepted). Fields used by LIGGGHTS:
+`run_id`, `model_family` (= `geometric_baseline`), `inputs` (= `position_z qw qx qy qz`),
+`input_dtype` (= `float64`), `outputs` (= `sd cp_x cp_y cp_z`), `contact_point_frame`
+(= `wall_frame_relative_to_center`), `contact_point_actual_conversion`
+(= `cp_canonical_times_L_actual`), `h_method` (selects the shape geometry, cube =
+`analytical_rotation_matrix`), `r_circ`, `z_prefilter`, `sd_too_deep`, `model_sha256`
+(printed), `ref` rows (`position_z qw qx qy qz sd cp_x cp_y cp_z`, used by the unit test).
+- RF-11: IF any of these fields is missing or has a different value, THEN THE SYSTEM SHALL stop
+  with an error naming the field.
+
+### R00.15: Validity and Errors
+
+- Unchanged: z_prefilter skip (EC-1), `sd < sd_too_deep` → warning (R00.5b), non-finite input →
+  error (R00.10).
+- RF-12: IF the model returns a non-finite `sd` or contact point for a valid input, THEN THE
+  SYSTEM SHALL stop with an error.
+
 ## Context and Objective
 
 Define the fixed interface contract between trained ML surrogate models (from SS_models_training Phase 3B) and LIGGGHTS runtime contact calculation. The surrogate is the single source of truth for geometric contact quantities (overlap, contact point, normal); physics models (Hertz, Hooke, etc.) consume surrogate output unchanged.
@@ -273,7 +336,7 @@ if(atom->surrogate_flag) {
 
 ## Out of Scope (Deferred)
 
-- Contact point and normal output (future: ss-ss and non-primitive wall contact)
+- Contact normal output and ss-ss / mesh-wall contact (future). Contact point: implemented with run_031 (R00.12)
 - Multiple shapes per simulation (future: Spec 03 milestone)
 - Model versioning and checksums (deferred: Spec 02 enhancement)
 - Per-particle model selection (deferred: Spec 03+ feature)
@@ -289,6 +352,20 @@ if(atom->surrogate_flag) {
 - CC-5: All 4 critical issues (QA-identified) are resolved in this spec
 
 ---
+
+## Verification evidence (2026-12-02, run_031)
+
+- `run_031/model.pt` SHA256 `a15655591c1cec19c9eb96bb44f3e106427cb6d66fcf897a73b2101861123320`
+  (= `scalers.dat model_sha256`); contains the run_029 residual network (float32), the cube
+  vertices, `r_circ`, `z_prefilter`, `y_mean`, `y_scale` as buffers.
+- 11 `ref` rows of `scalers.dat`, one row per call, float64: max |output − ref| = 3.1e-8 in
+  Python (torch 2.12.1) and in C++ (LibTorch 2.14.0, this machine). The `ref_sd_tol 1e-14` of the
+  file is not reproduced here (float32 network, different build); the unit test uses 1e-6.
+  Batched evaluation (all rows at once) reproduces the reference exactly.
+- Wall frame: 2000 random orientations at a side wall (d = −e_x), q rotated with Q(d): max
+  |sd − exact| = 2.2e-4, the same level as the floor.
+- Cost (C++, 1 thread, i9-14900K): 92 µs per call at batch 1, 4.4 µs/row at batch 25,
+  0.6 µs/row at batch 1000; of the 92 µs, 13 µs are the network, the rest the TorchScript geometry.
 
 ## Verification evidence (2026-11-17)
 

@@ -3,6 +3,13 @@
 **Date:** 2026-11-18 (case 03b added the same day) · **Branch:** `surrogate-shape-dev` · **Status:** numerical verification
 (no experimental validation) · Intended as input for a publication.
 
+> **Model version (2026-12-02).** Sections 3.1–3.8 were produced with **run_029 + the LIGGGHTS
+> STOPGAP contact point** (git tag `stopgap-baseline`). Since 2026-12-02 LIGGGHTS uses **run_031**,
+> which returns the signed distance *and* the contact point. Section 3.9 shows that the dynamics
+> change by at most 0.32 % (rebound v_z) and 0.01 % (spin), so the comparison with the
+> superquadric in 3.1–3.6 holds for run_031; the timings of 3.7–3.8 do **not** (run_031 is slower,
+> see 3.9).
+
 ## 1. Purpose
 
 Check the dynamics of the surrogate cube (ML-predicted overlap, `atom_style surrogate`, Spec 04)
@@ -342,6 +349,32 @@ identical pair treatment.
   surrogate effect). 4 ranks also split in y: 1.2× (surrogate), 1.6× (SQ). Better scaling would
   need `balance`/`fix balance` or more particles; not part of this test.
 
+### 3.9 Transition to run_031 (model contact point), 2026-12-02
+
+**Dynamics.** Same inputs as 3.1, per-step thermo, run_029 + STOPGAP (baseline) vs run_031:
+contact onset and contact duration identical in all six cases; rebound v_z within 0.32 % (largest
+in 05c, where v_z ≈ 0.0065 m/s, i.e. Δ = 2e-5 m/s); post-impact ‖ω‖ within 0.01 %; no energy gain.
+The signed distance is the same network (run_029 inside run_031); only the contact point moved
+onto the exact wall plane. Full table: Spec 04 "Validation Results — run_031".
+
+**Cost.** Warm runs, 1 core, 5 repeats (single particle) / 3 repeats (125 cubes):
+
+| Case | wall contact run_029 + STOPGAP | run_031 | ratio |
+|---|---|---|---|
+| 03 corner (20 000 steps) | 3.7 ms | 12.9 ms | 3.5× |
+| 03b corner tilted | 17.5 ms | 114.5 ms | 6.6× |
+| 04 edge | 6.9 ms | 37.3 ms | 5.4× |
+| 05c spin | 8.2 ms | 46.7 ms | 5.7× |
+| 125 cubes, 6 walls (30 000 steps) | 1.59 s | 9.63 s | 6.1× |
+
+One run_031 call costs ≈ 92 µs at batch 1 (run_029: 15 µs) and 0.6 µs per particle at batch 1000;
+the network itself is 13 µs, the rest is the cube geometry written as TorchScript operations.
+Against the superquadric (3.7, 3.8) the surrogate wall contact is therefore now ≈ 10–40× slower
+per contact evaluation, and ≈ 4–10× slower for 125 cubes (SQ 0.99–2.53 s). Performance is not a
+criterion at this stage (accuracy first); a leaner model export is noted for the surrogate team.
+Data: `data/timing_raw_run031_single.dat`, `data/timing_raw_run031_125cubes.dat`; script
+`scripts/run_perf_run031.sh`.
+
 ## 4. Discussion
 
 Remaining differences between the sharp surrogate cube and the n = 1000 superquadric are
@@ -352,7 +385,7 @@ expected from model differences, not from the surrogate geometry:
    stiffness ∝ √reff, so normal forces at a corner differ slightly. This is a physics-model
    choice (corner contact of a sharp body has no unique Hertz radius) and should be stated in
    a publication.
-2. **Contact point definition.** Surrogate (stopgap): penetration-weighted mean of penetrating
+2. **Contact point definition.** Surrogate (stopgap in 3.1–3.8; since run_031 the same definition is evaluated inside the model): penetration-weighted mean of penetrating
    vertices, projected on the wall. SQ: point of maximal penetration from the SQ surface. They
    coincide for a single corner; they differ for near-edge/near-face contacts.
 3. **Mass and inertia.** SQ n = 1000 mass is 0.99999 of the sharp cube; inertia slightly lower.
@@ -385,7 +418,7 @@ expected from model differences, not from the surrogate geometry:
   contact, which the surrogate replaces by a sphere placeholder until a cube–cube surrogate exists.
 - Limits: numerical comparison only, single size (L = 1 cm), one material, wall contacts only
   (cube–cube only as a sphere placeholder in 3.8),
-  contact point still from the LIGGGHTS stopgap (Spec 04 R04.2b), no experiments.
+  contact point from the LIGGGHTS stopgap in 3.1–3.8 (from the model since run_031, 3.9), no experiments.
 
 ## 6. Reproduction
 
@@ -424,5 +457,6 @@ repo path); adapt before reuse.
 | `scripts/run_perf.sh`, `scripts/run_warm.sh`, `scripts/bench_torch_call.cpp` | timing scripts, LibTorch micro-benchmark |
 | `plots/fig07_execution_time_125cubes.{gp,png}` | Figure 7 (performance, 125 cubes) |
 | `data/timing_125cubes.dat`, `data/timing_raw_125cubes.dat` | 125-cube timings (mean, raw incl. MPI) |
+| `data/timing_raw_run031_single.dat`, `data/timing_raw_run031_125cubes.dat`, `scripts/run_perf_run031.sh` | run_029+STOPGAP vs run_031 timings (§3.9) |
 | `scripts/run_perf_125.sh` | 125-cube timing runs (surrogate, SQ, SQ + sphere pair; np 1/2/4) |
 | `scripts/` | Python scripts that generated inputs, runs and data |

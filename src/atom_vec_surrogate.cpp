@@ -139,7 +139,7 @@ void AtomVecSurrogate::register_shape(const char *shape_name)
     }
   }
 
-  // Shape geometry (Spec 03 R03.9): read h_exact_method from the shape's scalers.dat
+  // Shape constants (Spec 03 R03.9): read h_method from the shape's scalers.dat
   // and select the per-shape geometry layer; fails if the shape has no geometry.
   const SurrogateInterface::ShapeGeometry *geom = NULL;
   {
@@ -153,11 +153,11 @@ void AtomVecSurrogate::register_shape(const char *shape_name)
         shape_name, scaler_path.empty() ? "SS_models/<shape>-walls not found" : perr.c_str());
       error->all(FLERR, msg);
     }
-    geom = SurrogateInterface::shape_geometry_for(rec.h_exact_method.c_str());
+    geom = SurrogateInterface::shape_geometry_for(rec.h_method.c_str());
     if (!geom) {
       char msg[512];
-      snprintf(msg, 512, "atom_style surrogate %s: no geometry for h_exact_method '%s'",
-               shape_name, rec.h_exact_method.c_str());
+      snprintf(msg, 512, "atom_style surrogate %s: no geometry for h_method '%s'",
+               shape_name, rec.h_method.c_str());
       error->all(FLERR, msg);
     }
   }

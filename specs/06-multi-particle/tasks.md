@@ -16,5 +16,7 @@ Completed (2026-11-18)
 - [x] **T5b. Performance vs superquadric (report §3.8, Fig. 7).** Superquadric twin input
   `test_cases/superquadric_reference/sq_pour_125_cubes.in`; serial: surrogate 1.73 s, SQ 20.51 s
   (85 % SQ cube–cube contact), SQ + sphere pair 1.52 s; wall contact 1.58 vs 0.99–2.53 s.
+- [x] **T5c. Re-run with run_031 (2026-12-02).** 125 kept, no energy gain, np2 = np1, np4 identical
+  until step 11 000; references np1/np2/np4 regenerated; wall contact 1.59 → 9.63 s (run_031 cost).
 - [ ] **T6. (future)** Replace the placeholder pair contact by a surrogate cube–cube model (Spec 04 R04.7)
   and remove the temporary normal fix in `src/pair_gran_base.h` (`PLACEHOLDER (Spec 04 R04.7)`).

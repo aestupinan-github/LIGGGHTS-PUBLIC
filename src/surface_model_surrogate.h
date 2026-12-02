@@ -15,9 +15,8 @@
    Independent of superquadric code (separate shape family). Uses only the
    generic routine MathExtraLiggghtsNonspherical::surfacesIntersectNonSpherical.
 
-   STOPGAP (Spec 04 R04.2b): the contact point it consumes is currently computed
-   in LIGGGHTS from the exact cube geometry; it MUST later come from the
-   surrogate model output. This model does not need to change for that.
+   The contact point it consumes comes from the surrogate model output (run_031,
+   same call as the signed distance; Spec 04 R04.2b-i).
 ------------------------------------------------------------------------- */
 
 #ifdef SURFACE_MODEL

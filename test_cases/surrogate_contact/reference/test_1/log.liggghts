@@ -1,4 +1,4 @@
-LIGGGHTS (Version LIGGGHTS-PUBLIC 3.8.0, compiled 2026-11-17 17:43:12 by su_estupinan, git commit 4807d20e0b78478be124a5e825349efbab21581c, build configuration: MPI VTK SURROGATE SMALLBIG, models: HERTZ TANGENTIAL_HISTORY TANGENTIAL_NO_HISTORY COHESION_SJKR COHESION_SJKR2 ROLLING_EPSD2 SURFACE_DEFAULT SURFACE_SURROGATE)
+LIGGGHTS (Version LIGGGHTS-PUBLIC 3.8.0, compiled 2026-12-02 09:40:07 by su_estupinan, git commit eabffe343a11fb8e9c0cfe541f77201e0a49ee77, build configuration: MPI VTK SURROGATE SMALLBIG, models: HERTZ TANGENTIAL_HISTORY TANGENTIAL_NO_HISTORY COHESION_SJKR COHESION_SJKR2 ROLLING_EPSD2 SURFACE_DEFAULT SURFACE_SURROGATE)
 # Test Case 01: Surrogate Contact - Cube (L=1m) Falling on Plane
 #
 # Purpose: Test surrogate contact model with trained characteristic length (L=1m)
@@ -121,11 +121,11 @@ dump            dmpvtk all custom/vtk 100 post/test01_*.vtk id type x y z vx vy 
 # ===== Run =====
 # Simulate for 2 seconds (20,000 timesteps at dt=0.0001)
 run             20000
-Loading surrogate contact model for shape 'ss-cube' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:680)
-Surrogate model loaded: shape='ss-cube', model='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/test_cases/surrogate_contact/../../SS_models/ss-cube-walls/model.pt', scalers='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/test_cases/surrogate_contact/../../SS_models/ss-cube-walls/scalers.dat' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:706)
-Setting up run at Tue Nov 17 17:47:22 2026
+Loading surrogate contact model for shape 'ss-cube' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:682)
+Surrogate model loaded: shape='ss-cube', run_id='run_031', model='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/model.pt' (sha256 a15655591c1cec19c9eb96bb44f3e106427cb6d66fcf897a73b2101861123320), scalers='/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models/ss-cube-walls/scalers.dat' (/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/src/fix_wall_gran.cpp:710)
+Setting up run at Wed Dec  2 09:42:42 2026
 
-Memory usage per processor = 4.32737 Mbytes
+Memory usage per processor = 7.03678 Mbytes
     Step    Atoms       thermo_k       thermo_p 
        0        1              0              0 
      100        1       4.811805              0 
@@ -328,14 +328,14 @@ Memory usage per processor = 4.32737 Mbytes
    19800        1      21956.968              0 
    19900        1      21311.694              0 
    20000        1      20676.045              0 
-Loop time of 0.114908 on 1 procs for 20000 steps with 1 atoms, finish time Tue Nov 17 17:47:22 2026
+Loop time of 0.297751 on 1 procs for 20000 steps with 1 atoms, finish time Wed Dec  2 09:42:43 2026
 
 
-Pair  time (%) = 0.00138352 (1.20403)
-Neigh time (%) = 0.0588245 (51.1927)
-Comm  time (%) = 0.00102002 (0.887688)
-Outpt time (%) = 0.0168812 (14.6911)
-Other time (%) = 0.0367986 (32.0245)
+Pair  time (%) = 0.00240983 (0.809344)
+Neigh time (%) = 0.0542558 (18.2219)
+Comm  time (%) = 0.00152156 (0.511017)
+Outpt time (%) = 0.035726 (11.9986)
+Other time (%) = 0.203838 (68.4592)
 
 Nlocal:    1 ave 1 max 1 min
 Histogram: 1 0 0 0 0 0 0 0 0 0

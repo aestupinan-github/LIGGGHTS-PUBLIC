@@ -217,8 +217,8 @@ ctest --test-dir build -R <test_name> --output-on-failure
 ```
 tests/
   CMakeLists.txt              # included by src/CMakeLists.txt (ENABLE_TESTING + add_subdirectory)
-  unit/test_surrogate_geometry.cpp   # RF-15/16/17: canonicalization, h_exact, contact point, rescale
-  unit/test_surrogate_model.cpp      # RF-18: run_029 model vs Python reference values (LibTorch)
+  unit/test_surrogate_geometry.cpp   # RF-15/16: canonicalization, quaternion product, wall-frame rotation, shape registry
+  unit/test_surrogate_model.cpp      # RF-17/18: run_031 ref rows, query_batch lever arms, other walls, L scaling (LibTorch, links liggghts_static)
   regression/check_case.py           # RF-19: run a case, extract metrics, compare with reference
   regression/expected_metrics.dat    # frozen metrics (from test_cases/surrogate_contact/reference/)
   regression/in.error_*              # RF-20: error-handling inputs

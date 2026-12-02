@@ -86,3 +86,8 @@ Session-by-session log of the surrogate shape (ss) project. Comprehensive record
   default-build check, CI `--output-on-failure`. (2a) surrogate radius = bounding radius
   (Spec 03 R03.11). (2b) batched model calls (Spec 04 R04.2f, 11× on 125 cubes). (3) multi-particle
   test, 125 cubes, serial + MPI (Spec 06); fixed `grow()` segfault and uninitialised pair normal.
+- **S12 (2026-12-02):** baseline mark (tag `stopgap-baseline`, run_029 + STOPGAP). Integrated
+  run_031 (surrogate team, 2026-12-01): signed distance + contact point from one call, wall-frame
+  rotation for any primitive wall, v2 model record, STOPGAP removed (Spec 00 R00.11–15, Spec 04
+  R04.2b-i). Acceptance vs baseline met (v_z ≤ 0.32 %, ω ≤ 0.01 %); references regenerated;
+  ctest 11/11. run_031 ≈ 6× slower per call (report §3.9). Draft note to the team on guide errors.

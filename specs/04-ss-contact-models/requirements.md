@@ -49,31 +49,32 @@ if(atom->surrogate_flag) {
 
 **Target:** Surrogate cube vs plane (primitive wall)
 
-**Input to Surrogate (Spec 00 R00.1):**
+**Input to Surrogate (Spec 00 R00.11, run_031 since 2026-12-02):**
 - `z_unit = centre_distance / L_actual`, where `centre_distance` = distance from the cube
   centre to the wall plane. For a primitive wall `resolveContact` returns
-  `deltan = centre_distance - radius`, hence `centre_distance = deltan + radius` (radius = L/2).
-- `quat = [qw, qx, qy, qz]` (particle orientation, canonicalized, unit norm), float32
+  `deltan = centre_distance - radius`, hence `centre_distance = deltan + radius` (radius = bounding radius r_circ·L).
+- orientation in the model's wall frame: `q_wall = Q(d) ⊗ q`, canonicalized, unit norm, float64
 
-**Output from Surrogate:**
-- Scaled residual `r_s` (current; only output) → `sd_unit = r_s*y_scale + y_mean - h_exact(q, d)`
-  with `d` = unit vector centre → wall (from `delta`). Contact point / normal: future (Phase 3D)
+**Output from Surrogate (Spec 00 R00.12):** signed distance `sd_unit` and contact point `cp`
+(wall frame, units of L) from the same call.
 
-**Contact Calculation Flow:**
+**Contact Calculation Flow (batched per step and wall, R04.2f):**
 
 1. **Prefilter:** IF `z_unit > z_prefilter` → no contact; hard-zero history; skip
-2. **Prepare Input:** canonicalize + normalize quaternion; `z_unit`
-3. **Query Surrogate:** `raw = model.forward(position_z, quat)`
-4. **Denormalize:** `sd_unit = raw*y_scale + y_mean - h_exact(q, d)` (Spec 00 R00.3)
-5. **Rescale:** `sd_phys = sd_unit * L_actual`; `deltan = sd_phys`
-6. **Validate:** NaN/Inf → error; `sd_unit < sd_too_deep` → warning (extrapolation)
-7. **Physics Integration:** IF `deltan <= 0`, pass `-deltan` (penetration) to the force model
+2. **Prepare Input:** `d` = unit(centre → wall); `q_wall = canonical(normalize(Q(d) ⊗ q))`
+3. **Query Surrogate:** `(sd, cp_x, cp_y, cp_z) = model.forward([z_unit, q_wall])`
+4. **Rescale:** `sd_phys = sd · L_actual` (= `deltan`); `x_c = x + L_actual · R(Q)^T cp`
+5. **Validate:** NaN/Inf → error; `sd_unit < sd_too_deep` → warning (extrapolation)
+6. **Physics Integration:** IF `deltan <= 0`, pass `-deltan` (penetration), the unit wall normal
+   and `x_c` to the force model (torque = (x_c − x) × F)
+
+(Until tag `stopgap-baseline`: run_029, `sd = r_s·y_scale + y_mean − h_exact(q, d)`, contact point
+from the LIGGGHTS STOPGAP.)
 
 ### R04.2b: Contact Point for Torque (MANDATORY — stopgap approved 2026-11-17)
 
-**Status:** STOPGAP in LIGGGHTS (approved by user 2026-11-17). **Final source MUST be the
-surrogate model output.** This requirement stays open until the surrogate provides the point
-and the stopgap is removed.
+**Status:** CLOSED 2026-12-02 — the contact point comes from run_031 (R04.2b-i); the STOPGAP is
+removed. History below kept for traceability.
 
 **Contact normal (no action needed):** for a cube against a plane the force direction is the
 **wall normal** for face, edge and corner contacts alike; LIGGGHTS has it (`delta` from the
@@ -108,6 +109,7 @@ without the lever arm vs 4.8 m/s with it (≈ 29 rad/s induced spin).
   It SHALL vary continuously with orientation (corner → edge → face). Cube only.
 - RF-8b: WHEN the surrogate provides a contact point, THE SYSTEM SHALL use it and the stopgap
   SHALL be removed. Every stopgap code site carries the marker `STOPGAP (Spec 04 R04.2b)`.
+  → run_031 provides it (2026-12-01); implemented by R04.2b-i.
 - RF-8c: THE SYSTEM SHALL pass a unit wall normal and the effective radius to the contact law.
 
 **Constitution rule 1 (temporary deviation, approved):** the point is computed in LIGGGHTS from
@@ -120,6 +122,32 @@ Request to the surrogate (training) team: `DOCUMENTATION.md/REQUEST_SURROGATE_TE
 this STOPGAP and run_029 and are considered OK (numerical verification):
 `DOCUMENTATION.md/STOPGAP_BASELINE_20261202.md`. The surrogate team delivered run_031 (signed
 distance + contact point, 2026-12-01); its integration (RF-8b) is compared against this baseline.
+
+### R04.2b-i: Contact Point from run_031 (implements RF-8b, 2026-12-02)
+
+**Status:** approved by user 2026-12-02 (replace run_029, v2 scalers only; go back via tag
+`stopgap-baseline` if the run_031 contact point does not work).
+
+- RF-8d: THE SYSTEM SHALL take the signed distance and the contact point of a surrogate wall
+  contact from the same run_031 call (Spec 00 R00.11–R00.13) and SHALL NOT compute either in
+  LIGGGHTS. All `STOPGAP (Spec 04 R04.2b)` code sites SHALL be removed.
+- RF-8e: THE SYSTEM SHALL express each wall contact in the model's wall frame (Spec 00 RF-9) and
+  rotate the contact point back to the world frame, so that floor, side walls and ceiling are
+  treated alike.
+- RF-8f: Batched evaluation (R04.2f) SHALL be kept: one model call per step and wall.
+- Unchanged: unit wall normal and Hertz reff = L/2 (RF-8c), prefilter, sd_too_deep warning,
+  history zeroing, `surface surrogate`.
+
+**Acceptance against the baseline (user decision 2026-12-02, physics tolerance):** results are
+expected to differ slightly from tag `stopgap-baseline` (contact point exactly on the wall plane,
+side walls in the wall frame). Single-particle cases 03, 03b, 04, 05a, 05b, 05c (first impact,
+per-step thermo): contact-onset step within ±1, rebound v_z and post-impact |ω| within 0.5 %;
+face drops 01/02: restitution within 0.5 %; no energy gain in any case. 125 cubes: no particle
+lost, no energy gain, np 2 identical to np 1. IF all are met, THEN the frozen references SHALL be
+regenerated (the old ones stay at the tag); otherwise stop and report.
+
+**Performance:** not a criterion for this step (user 2026-12-02: accuracy first). run_031 costs
+about 6× more per call than run_029; measured and reported, not optimised.
 
 ### R04.2c: Surface Model `surrogate` (explicit selection)
 
@@ -551,3 +579,35 @@ vs 2.74 cm (SQ n = 50); this is expected and not a discrepancy of the contact mo
 Conclusion: the contact-point stopgap (R04.2b), unit normal, corner detection and rigid-body
 integration reproduce the native superquadric contact dynamics for a sharp cube. Still a
 numerical comparison; no experimental validation.
+
+## Validation Results — run_031 (2026-12-02, R04.2b-i)
+
+Same inputs, per-step thermo, first impact; **baseline** = tag `stopgap-baseline` (run_029 +
+LIGGGHTS STOPGAP contact point), **new** = run_031 (signed distance + contact point from the model).
+
+| Case | onset base / new | contact steps | v_z after base / new (m/s) | Δ | ‖ω‖ after base / new (rad/s) | Δ | max E/E₀ |
+|---|---|---|---|---|---|---|---|
+| test_01 face, L = 1 m | 13917 / 13917 | 97 / 97 | 12.302825 / 12.302825 | 0 | 0 / 0 | – | 1.0 |
+| test_02 face, L = 1 cm | 13917 / 13917 | 17 / 17 | 1.228282 / 1.228282 | 0 | 0 / 0 | – | 1.0 |
+| test_03 corner | 13647 / 13647 | 16 / 16 | 1.210754 / 1.210754 | 0 | 0 / 0 | – | 1.0 |
+| test_03b corner tilted | 13707 / 13707 | 15 / 15 | 0.285441 / 0.285515 | 0.026 % | 227.493 / 227.471 | 0.010 % | 1.0 |
+| test_04 edge | 13765 / 13765 | 17 / 17 | 1.212723 / 1.212723 | 0 | 0 / 0 | – | 1.0 |
+| test_05a spin 2 cm | 4990 / 4990 | 16 / 16 | 0.158170 / 0.158173 | 0.002 % | 89.009 / 89.008 | 0.002 % | 1.0 |
+| test_05b spin 5 cm | 9512 / 9512 | 12 / 12 | −0.512690 / −0.512688 | 0.000 % | 175.198 / 175.197 | 0.001 % | 1.0 |
+| test_05c spin 10 cm | 13721 / 13721 | 14 / 14 | 0.006493 / 0.006514 | 0.32 % (Δ 2e-5 m/s) | 253.159 / 253.153 | 0.002 % | 1.0 |
+
+- Restitution of the face drops identical to 6 digits (0.901265 at 1 m, 0.899800 at 1 cm):
+  the signed distance is unchanged (same run_029 network inside run_031, float64 input now);
+  only the contact point moved onto the exact wall plane (was off by ~1e-4 L).
+- 125 cubes (Spec 06): 125 particles kept, no energy gain, np 2 identical to np 1, np 4 identical
+  until step 11 000 (round-off growth as before). Final E_tot 0.023837 J vs 0.024398 J (chaotic
+  many-body dynamics after the first collisions; not a model discrepancy). No `sd_too_deep` warning.
+- All acceptance criteria met → references regenerated (old ones at the tag). ctest 11/11.
+
+**Cost (performance not a criterion, user 2026-12-02).** Warm wall-contact time, 20 000 steps,
+1 particle: corner 3.7 → 12.9 ms, edge 6.9 → 37.3 ms, spin 8.2 → 46.7 ms, long contact (03b)
+17.5 → 114.5 ms. 125 cubes, 30 000 steps: wall contact 1.59 → 9.63 s, loop 1.73 → 9.80 s.
+Cause: run_031 evaluates the cube geometry in TorchScript (≈ 92 µs per call vs 15 µs for run_029;
+the network alone 13 µs). Data: `DOCUMENTATION.md/comparison_surrogate_vs_superquadric/data/timing_raw_run031_*.dat`.
+
+Numerical verification only; no experimental validation.

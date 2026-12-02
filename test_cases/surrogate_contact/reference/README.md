@@ -3,11 +3,13 @@
 Frozen results used as a regression reference. Do **not** overwrite by hand; `run_tests.sh`
 writes new runs to `../output/` (git-ignored). Compare a new run against these files.
 
-- Regenerated: 2026-11-17 (after Spec 04 R04.2b–e: unit normal, corner detection, contact-point
-  STOPGAP, quaternion integration). Originally generated 2026-11-17, branch `surrogate-shape-dev`, binary built with
-  `-DENABLE_SURROGATE=ON` (LibTorch), model `SS_models/ss-cube-walls` = run_029 (option4),
-  scalers y_mean 0.74250850860714912, y_scale 0.13142255689813576.
-- Contract: Spec 00 R00.1–R00.5 (revised 2026-11-17); L = particle diameter (Spec 03 R03.3).
+- Regenerated: 2026-12-02 with model **run_031** (signed distance + contact point from the model,
+  Spec 04 R04.2b-i), `SS_models/ss-cube-walls` model SHA256 a15655591c1c…61123320. Accepted
+  against the previous references (run_029 + LIGGGHTS STOPGAP, kept at git tag `stopgap-baseline`):
+  contact onset identical in all cases, rebound v_z within 0.32 %, post-impact |ω| within 0.01 %,
+  restitution of the face drops identical, no energy gain (Spec 04 R04.2b-i acceptance).
+  History: 2026-11-17 references (after R04.2b–e) used run_029 (option4) + STOPGAP.
+- Contract: Spec 00 R00.11–R00.15 (run_031, 2026-12-02); L = particle diameter (Spec 03 R03.3).
 - Each folder: `log.liggghts`, `output.log` (stdout+stderr), `post/*.vtk` (ParaView; id, type,
   x, v, f, omega, radius, mass, orientation as `TENSOR`). test_01c also has `post/dump_contact.lammpstrj`.
 

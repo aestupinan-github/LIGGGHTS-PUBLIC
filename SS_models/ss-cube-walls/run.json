@@ -1,0 +1,176 @@
+{
+  "artifacts": {
+    "model_pt_sha256": "a15655591c1cec19c9eb96bb44f3e106427cb6d66fcf897a73b2101861123320",
+    "scalers_dat_sha256": "a45a124613437f84d024cfb941ebef5d628eca55df9cf194bc3f2492a4be38be",
+    "state_dict_pth_sha256": "none",
+    "training_code_sha256": "none"
+  },
+  "concept_proof": false,
+  "config": {
+    "dataset": "/home/su_estupinan@private.list.lu/Programs/SS_models_training/interactions/ss_cube-wall/data/dataset_004",
+    "evaluation_seed": 42,
+    "family": "geometric_baseline",
+    "run029_dir": "/home/su_estupinan@private.list.lu/Programs/SS_models_training/interactions/ss_cube-wall/output/run_029",
+    "sd_model": "option4_residual",
+    "split_seed": 42,
+    "target": "95% approved rows within 1e-3 contact-point error",
+    "target_status": "provisional_unmet"
+  },
+  "created_utc": "2026-11-28T00:34:30.929632+00:00",
+  "dataset": {
+    "contact_point_definition": "liggghts_penetration_weighted_vertex_mean_v1",
+    "contact_rows": 42577,
+    "gap_rows": 57423,
+    "path": "/home/su_estupinan@private.list.lu/Programs/SS_models_training/interactions/ss_cube-wall/data/dataset_004",
+    "provenance_seed": 54321,
+    "rows": 100000,
+    "sha256": "b9976d6b20367833eddda534f4250ea712508de9c85ee02980c5e5ebfcdcb5fc"
+  },
+  "evaluation_dir": "interactions/ss_cube-wall/output/evaluations/t08_10_full_2026-11-28/baseline",
+  "family": "geometric_baseline",
+  "git": {
+    "commit": "a72720eeb248ac34fe79668ee30f8f8cda086c8c",
+    "dirty": true
+  },
+  "is_smoke": false,
+  "metadata_revision": {
+    "date": "2026-11-30",
+    "model_unchanged": true,
+    "reason": "Complete T08.8 metadata for the selected baseline and add authoritative evaluation summary.",
+    "scalers_unchanged": true
+  },
+  "metrics": {
+    "evaluation": {
+      "all_contact": {
+        "contact_point_mae": 0.07437370371752407,
+        "contact_point_within_1e-3": 85.4743316773125,
+        "rows": 4227
+      },
+      "approved_sd_le_-1e-4": {
+        "contact_point_mae": 0.002900184250734536,
+        "contact_point_max_error": 0.8659630664299202,
+        "contact_point_within_1e-3": 94.12251655629139,
+        "rows": 2416,
+        "signed_distance_mae": 6.877732975459603e-05,
+        "signed_distance_within_1e-4": 82.49172185430463
+      },
+      "directory": "interactions/ss_cube-wall/output/evaluations/t08_10_full_2026-11-28/baseline"
+    }
+  },
+  "metrics_note": "Geometric baseline has no training metrics; metrics.evaluation is the authoritative full-scale evaluation.",
+  "model_family": "geometric_baseline",
+  "reference_cases": [
+    {
+      "cp_error": 0.0,
+      "lever_arm_error": 0.0,
+      "lever_arm_exact": 0.18301270189221938,
+      "lever_arm_pred": 0.18301270189221938,
+      "name": "edge_30deg_x",
+      "sd_exact": -0.1,
+      "sd_pred": -0.10001305830553542
+    },
+    {
+      "cp_error": 3.469446951953614e-18,
+      "lever_arm_error": 0.0,
+      "lever_arm_exact": 0.2592339022321,
+      "lever_arm_pred": 0.2592339022321,
+      "name": "corner",
+      "sd_exact": -0.1,
+      "sd_pred": -0.10002478459881936
+    },
+    {
+      "cp_error": 0.0,
+      "lever_arm_error": 0.0,
+      "lever_arm_exact": 0.0,
+      "lever_arm_pred": 0.0,
+      "name": "flat_face",
+      "sd_exact": -0.1,
+      "sd_pred": -0.0984996287080328
+    }
+  ],
+  "run_id": "run_031",
+  "selection": {
+    "best_overall": "run_031",
+    "best_strategy": {
+      "approved_contact_point": {
+        "mae": 0.002900184250734536,
+        "max_error": 0.8659630664299202,
+        "rows": 2416,
+        "run_id": "run_031",
+        "within_1e-3": 94.12251655629139
+      },
+      "approved_signed_distance": {
+        "mae": 6.877732975459603e-05,
+        "note": "Learned correction leaves signed distance unchanged.",
+        "run_id": "run_031",
+        "tied_run_id": "run_032",
+        "within_1e-4": 82.49172185430463
+      },
+      "best_fully_learned_contact_point_mae": {
+        "mae": 0.125365,
+        "run_id": "run_037",
+        "verdict": "concept proof; not a delivery candidate",
+        "within_1e-3": 0.0413907
+      },
+      "best_fully_learned_signed_distance_mae": {
+        "mae": 0.000289678,
+        "run_id": "run_036",
+        "within_1e-4": 22.4752
+      },
+      "best_learned_correction": {
+        "mae": 0.004645343827750412,
+        "run_id": "run_032",
+        "verdict": "rejected; fallback to run_031",
+        "within_1e-3": 25.99337748344371
+      },
+      "best_stratum": {
+        "mae": 0.0016019162162381618,
+        "name": "one_vertex",
+        "rows": 1815,
+        "within_1e-3": 99.72451790633609
+      },
+      "overall": {
+        "family": "geometric_baseline",
+        "reason": "Highest approved contact-point coverage (94.12% within 1e-3), lowest approved contact-point MAE (2.900e-3), and tied-best approved signed-distance MAE (6.878e-5).",
+        "run_id": "run_031"
+      }
+    },
+    "criterion": "baseline_only",
+    "gap_percentage_points": 0.87748344370861,
+    "selected_model": "geometric_baseline",
+    "target_status": "provisional_unmet"
+  },
+  "spec": "08",
+  "split": {
+    "counts": {
+      "test": {
+        "ids_sha256": "946d17ff9192b64c24d22ff0400d9c946483cc5db64c163d82365da2c34c6b24",
+        "orientations": 500,
+        "rows": 10000
+      },
+      "train": {
+        "ids_sha256": "6e6003e2444aa134879b5ae2c26bbe41b7a7cb7fdb30efb30fd72ce67b426120",
+        "orientations": 4000,
+        "rows": 80000
+      },
+      "val": {
+        "ids_sha256": "a7f1556f8289cf6f3e04e60eb5eaf3805b26115d7f45e0c6eaea529062b4c436",
+        "orientations": 500,
+        "rows": 10000
+      }
+    },
+    "fractions": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "orientation_ids_sha256": "a3484020b8d3dc50bdc3ae534006cca4139caf62c6f190820b5b5705b1b65be4",
+    "seed": 42
+  },
+  "stop_reason": "not_applicable_geometric_baseline",
+  "versions": {
+    "numpy": "2.3.1",
+    "python": "3.12.3",
+    "torch": "2.12.1+cu130"
+  }
+}
