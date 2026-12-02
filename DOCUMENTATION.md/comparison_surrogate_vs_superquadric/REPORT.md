@@ -6,7 +6,8 @@
 > **Model version (2026-12-02).** Sections 3.1–3.8 were produced with **run_029 + the LIGGGHTS
 > STOPGAP contact point** (git tag `stopgap-baseline`). Since 2026-12-02 LIGGGHTS uses **run_031**,
 > which returns the signed distance *and* the contact point. Section 3.9 shows that the dynamics
-> change by at most 0.32 % (rebound v_z) and 0.01 % (spin), so the comparison with the
+> change by at most 0.32 % (rebound v_z) and 0.01 % (spin), and that the run_031 spin after impact
+> matches the superquadric within 0.2–1.3 % (direction within 0.15°), so the comparison with the
 > superquadric in 3.1–3.6 holds for run_031; the timings of 3.7–3.8 do **not** (run_031 is slower,
 > see 3.9).
 
@@ -357,6 +358,32 @@ in 05c, where v_z ≈ 0.0065 m/s, i.e. Δ = 2e-5 m/s); post-impact ‖ω‖ with
 The signed distance is the same network (run_029 inside run_031); only the contact point moved
 onto the exact wall plane. Full table: Spec 04 "Validation Results — run_031".
 
+**Spin after impact vs the superquadric (contact-point check).** The spin produced by an impact
+depends directly on the contact point (lever arm), so these cases test the run_031 contact-point
+prediction. First impact, SQ n = 1000 as the independent reference:
+
+| Case | ‖ω‖ run_029+STOPGAP | ‖ω‖ run_031 | ‖ω‖ SQ n = 1000 | ‖Δω‖/‖ω_SQ‖ run_031 | angle ω_run031 vs ω_SQ |
+|---|---|---|---|---|---|
+| 03b corner, tilted, no initial spin | 227.49 | 227.47 | 225.23 | 1.00 % | 0.01° |
+| 05a spin, h₀ = 0.02 m | 89.01 | 89.01 | 88.26 | 0.89 % | 0.14° |
+| 05b spin, h₀ = 0.05 m | 175.20 | 175.20 | 174.88 | 0.23 % | 0.08° |
+| 05c spin, h₀ = 0.10 m | 253.16 | 253.15 | 250.06 | 1.25 % | 0.09° |
+| 03 corner / 04 edge (symmetric) | 0 | 0 | 0 | — | — |
+
+(rad/s; vector ω compared component-wise.) run_031 reproduces the superquadric spin as well as
+the stopgap did: magnitude within 0.2–1.3 %, direction within 0.15°, and no spurious spin in the
+symmetric cases. The remaining ~1 % to the SQ is the same as before (SQ corner rounding at
+n = 1000, curvature-based Hertz radius, see §4), not a contact-point error: run_031 and the
+stopgap differ by at most 0.022 rad/s in ‖ω‖ during the impact (03b).
+
+![Figure 8](plots/fig08_spin_run031_vs_sq.png)
+
+**Figure 8** — `plots/fig08_spin_run031_vs_sq.png` (script `plots/fig08_spin_run031_vs_sq.gp`):
+‖ω‖ (top) and v_z (bottom) through the first impact of the four spinning cases; run_031 (blue),
+run_029 + STOPGAP (black), SQ n = 1000 (orange dashed). run_031 lies on top of the stopgap curve.
+**Data:** `data/ts_<case>_run031.dat` (same columns as the other time series, F_z not recorded),
+`data/first_impact_run031_vs_sq.dat`; script `scripts/cmp_run031_vs_sq.py`.
+
 **Cost.** Warm runs, 1 core, 5 repeats (single particle) / 3 repeats (125 cubes):
 
 | Case | wall contact run_029 + STOPGAP | run_031 | ratio |
@@ -458,5 +485,7 @@ repo path); adapt before reuse.
 | `plots/fig07_execution_time_125cubes.{gp,png}` | Figure 7 (performance, 125 cubes) |
 | `data/timing_125cubes.dat`, `data/timing_raw_125cubes.dat` | 125-cube timings (mean, raw incl. MPI) |
 | `data/timing_raw_run031_single.dat`, `data/timing_raw_run031_125cubes.dat`, `scripts/run_perf_run031.sh` | run_029+STOPGAP vs run_031 timings (§3.9) |
+| `data/first_impact_run031_vs_sq.dat`, `data/ts_<case>_run031.dat`, `scripts/cmp_run031_vs_sq.py` | run_031 spin vs SQ (§3.9) |
+| `plots/fig08_spin_run031_vs_sq.{gp,png}` | Figure 8 |
 | `scripts/run_perf_125.sh` | 125-cube timing runs (surrogate, SQ, SQ + sphere pair; np 1/2/4) |
 | `scripts/` | Python scripts that generated inputs, runs and data |

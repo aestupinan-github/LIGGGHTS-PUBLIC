@@ -603,6 +603,11 @@ LIGGGHTS STOPGAP contact point), **new** = run_031 (signed distance + contact po
   until step 11 000 (round-off growth as before). Final E_tot 0.023837 J vs 0.024398 J (chaotic
   many-body dynamics after the first collisions; not a model discrepancy). No `sd_too_deep` warning.
 - All acceptance criteria met → references regenerated (old ones at the tag). ctest 11/11.
+- **Contact-point check against the superquadric (SQ n = 1000, independent reference):** spin
+  after the first impact, run_031 vs SQ: 03b 227.47 vs 225.23 rad/s (1.00 %), 05a 89.01 vs 88.26
+  (0.89 %), 05b 175.20 vs 174.88 (0.23 %), 05c 253.15 vs 250.06 (1.25 %); direction of ω within
+  0.15°; symmetric cases 03/04 no spin in either. Same agreement as the STOPGAP (difference
+  run_031 − STOPGAP ≤ 0.022 rad/s). Report §3.9, Fig. 8.
 
 **Cost (performance not a criterion, user 2026-12-02).** Warm wall-contact time, 20 000 steps,
 1 particle: corner 3.7 → 12.9 ms, edge 6.9 → 37.3 ms, spin 8.2 → 46.7 ms, long contact (03b)

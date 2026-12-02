@@ -66,6 +66,8 @@ is removed). Spec 00 R00.11–R00.15 (contract), Spec 04 R04.2b-i (integration +
   `scalers.dat` format `ss_model_record_v2` only (v1 rejected with a pointer to the tag).
 - **Acceptance vs baseline:** onset/contact steps identical, v_z ≤ 0.32 %, ‖ω‖ ≤ 0.01 %,
   restitution identical, no energy gain; 125 cubes OK incl. MPI. References regenerated.
+- **Contact point vs superquadric (spin cases 03b, 05a/b/c):** run_031 ‖ω‖ within 0.2–1.3 % of
+  SQ n = 1000, direction within 0.15° — same as the STOPGAP. Report §3.9, Fig. 8.
 - **Cost:** run_031 ≈ 92 µs/call (run_029 15 µs); 125 cubes wall contact 1.59 → 9.63 s. User:
   performance not critical now (accuracy first). Report §3.9.
 - **Guide errors** (position_z meaning, tuple output, cp_z sign, floor-only frame, timings):
