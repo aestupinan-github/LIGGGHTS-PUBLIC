@@ -16,3 +16,5 @@ set style line 8 lc rgb "#9467bd" lw 2.5 dt (8,6)
 # reference curve drawn ON TOP of the surrogate in two-model figures (SQ n = 1000)
 set style line 9 lc rgb "#e6550d" lw 2.5 dt (8,6)
 set style line 10 lc rgb "#1f77b4" lw 2
+# run_029 + LIGGGHTS STOPGAP contact point (tag stopgap-baseline), for comparison with run_031
+set style line 11 lc rgb "#7f7f7f" lw 2 dt (3,3)

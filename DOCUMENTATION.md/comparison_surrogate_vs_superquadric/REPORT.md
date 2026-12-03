@@ -1,15 +1,15 @@
 # Surrogate cube vs superquadric cube — wall-impact comparison
 
-**Date:** 2026-11-18 (case 03b added the same day) · **Branch:** `surrogate-shape-dev` · **Status:** numerical verification
+**Date:** 2026-11-18, updated 2026-12-02 (surrogate model run_031) · **Branch:** `surrogate-shape-dev` · **Status:** numerical verification
 (no experimental validation) · Intended as input for a publication.
 
-> **Model version (2026-12-02).** Sections 3.1–3.8 were produced with **run_029 + the LIGGGHTS
-> STOPGAP contact point** (git tag `stopgap-baseline`). Since 2026-12-02 LIGGGHTS uses **run_031**,
-> which returns the signed distance *and* the contact point. Section 3.9 shows that the dynamics
-> change by at most 0.32 % (rebound v_z) and 0.01 % (spin), and that the run_031 spin after impact
-> matches the superquadric within 0.2–1.3 % (direction within 0.15°), so the comparison with the
-> superquadric in 3.1–3.6 holds for run_031; the timings of 3.7–3.8 do **not** (run_031 is slower,
-> see 3.9).
+> **Model version (updated 2026-12-02).** "Surrogate" in Sections 3.1–3.6 and in Figures 1–5 and 8
+> is now **run_031** — signed distance *and* contact point predicted by the model (current code).
+> The previous surrogate (**run_029 + LIGGGHTS STOPGAP contact point**, git tag
+> `stopgap-baseline`) is kept as a grey dotted curve in the figures, as rows "STOPGAP" in
+> `data/first_impact_summary.dat` and as `data/ts_<case>_stopgap.dat`; it lies on top of run_031
+> (Section 3.9). The timings of Sections 3.7–3.8 were measured with the STOPGAP version; run_031
+> timings are in Section 3.9.
 
 ## 1. Purpose
 
@@ -35,9 +35,11 @@ same initial position, orientation and spin in both models.
 | 05b spin | same | (50, 30, 0) | 0.05 m |
 | 05c spin | same | (50, 30, 0) | 0.10 m |
 
-**Surrogate:** inputs `test_cases/surrogate_contact/test_0{3,3b,4,5a,5b,5c}_*.in`; model run_029
-(option4); contact point from the exact cube geometry (Spec 04 R04.2b STOPGAP); cube inertia
-m L²/6; `surface surrogate`.
+**Surrogate:** inputs `test_cases/surrogate_contact/test_0{3,3b,4,5a,5b,5c}_*.in`; model
+**run_031** (signed distance and contact point from one model call, Spec 04 R04.2b-i); cube
+inertia m L²/6; `surface surrogate`. Comparison curve "STOPGAP": same inputs with run_029 and
+the contact point computed in LIGGGHTS from the exact cube geometry (Spec 04 R04.2b, tag
+`stopgap-baseline`).
 
 **Superquadric:** half-axes L/2, blockiness n₁ = n₂ = n ∈ {10, 20, 50, 100, 200, 400, 1000}
 (case 03b: n = 1000 only),
@@ -64,15 +66,16 @@ to n = 1000 (corner rounding 0.001 L) for all cases.
 
 ### 3.1 First impact (table)
 
-Data: [`data/first_impact_summary.dat`](data/first_impact_summary.dat) (all models, all cases);
-deviations from the surrogate: [`data/deviation_vs_sq.dat`](data/deviation_vs_sq.dat).
+Data: [`data/first_impact_summary.dat`](data/first_impact_summary.dat) (all models, all cases;
+`surrogate` = run_031, `stopgap` = run_029 + STOPGAP); deviations from the surrogate (run_031):
+[`data/deviation_vs_sq.dat`](data/deviation_vs_sq.dat).
 
 | Case | Model | contact onset (step) | steps in contact | v_z before → after (m/s) | ‖ω‖ after (rad/s) | E loss in impact |
 |---|---|---|---|---|---|---|
 | 03 corner | surrogate | 13647 | 16 | −1.339 → +1.211 | 0 | 16.6 % |
 |  | SQ n = 50 | 13661 | 16 | −1.340 → +1.207 | 0 | 17.2 % |
 |  | SQ n = 1000 | 13647 | 17 | −1.339 → +1.200 | 0 | 17.9 % |
-| 03b corner, tilted 25° | surrogate | 13707 | 15 | −1.344 → +0.285 | 227.49 | 39.9 % |
+| 03b corner, tilted 25° | surrogate | 13707 | 15 | −1.344 → +0.286 | 227.47 | 39.9 % |
 |  | SQ n = 1000 | 13708 | 14 | −1.345 → +0.300 | 225.23 | 40.1 % |
 | 04 edge | surrogate | 13765 | 17 | −1.350 → +1.213 | 0 | 17.9 % |
 |  | SQ n = 50 | 13772 | 16 | −1.351 → +1.217 | 0 | 17.5 % |
@@ -83,9 +86,12 @@ deviations from the surrogate: [`data/deviation_vs_sq.dat`](data/deviation_vs_sq
 | 05b spin, 0.05 m | surrogate | 9512 | 12 | −0.933 → −0.513 | 175.20 | 14.3 % |
 |  | SQ n = 50 | 9518 | 12 | −0.934 → −0.457 | 180.91 | 16.3 % |
 |  | SQ n = 1000 | 9512 | 12 | −0.933 → −0.511 | 174.88 | 14.6 % |
-| 05c spin, 0.10 m | surrogate | 13721 | 14 | −1.346 → +0.006 | 253.16 | 36.5 % |
+| 05c spin, 0.10 m | surrogate | 13721 | 14 | −1.346 → +0.007 | 253.15 | 36.5 % |
 |  | SQ n = 50 | 13733 | 14 | −1.347 → +0.079 | 247.90 | 38.1 % |
 |  | SQ n = 1000 | 13722 | 14 | −1.346 → +0.014 | 250.06 | 37.6 % |
+
+Surrogate rows: run_031. The STOPGAP version gives the same onset and contact steps in every
+case, v_z within 2e-5 m/s and ‖ω‖ within 0.02 rad/s (Section 3.9).
 
 (In 05b the first contact is a glancing corner hit that does not reverse v_z; the cube keeps
 falling and hits again at step ≈ 9537 — identical in both models, see `data/ts_c05b_*`.)
@@ -136,10 +142,10 @@ Observations:
 ![Figure 3e](plots/fig_c05c_spin_h010_first_impact.png)
 
 **Figure 3e (example)** — centre height z_c/L, v_z and ‖ω‖ around the first impact of case 05c;
-surrogate in black (drawn first), SQ n = 10 … 1000 coloured on top (n = 1000 purple dashed). The SQ curves move toward the
+surrogate run_031 in black and run_029 + STOPGAP grey dotted (drawn first, coincide), SQ n = 10 … 1000 coloured on top (n = 1000 purple dashed). The SQ curves move toward the
 surrogate as n grows; n = 1000 is close to the surrogate in all three panels.
 
-**Time-series data files** `data/ts_<case>_<model>.dat`, `<model>` ∈ {surrogate, sq_n10, …, sq_n1000}.
+**Time-series data files** `data/ts_<case>_<model>.dat`, `<model>` ∈ {surrogate (run_031), stopgap (run_029 + STOPGAP), sq_n10, …, sq_n1000}.
 Columns: `step time_s xc_m yc_m zc_m vx vy vz wx wy wz ke_J erot_J epot_J etot_J fz_N`
 (SI units; E_rot for the surrogate with I = m L²/6, for SQ from the SQ inertia tensor).
 Sampling: every step within ±200 steps of any contact, every 10th step elsewhere.
@@ -148,14 +154,15 @@ Sampling: every step within ±200 steps of any contact, every 10th step elsewher
 
 ![Figure 2](plots/fig02_trajectories_full.png)
 
-**Figure 2** — `plots/fig02_trajectories_full.png`: centre height over 0.2 s, surrogate (black)
+**Figure 2** — `plots/fig02_trajectories_full.png`: centre height over 0.2 s, surrogate run_031 (black), STOPGAP (grey dotted)
 vs SQ n = 1000 (orange dashed, on top), all cases. **Data:** `data/ts_<case>_surrogate.dat`, `data/ts_<case>_sq_n1000.dat`
 (column 2 time, column 5 z_c).
 
-- Maximum |Δz_c| over the whole run: 0.007 L (edge), 0.05–0.08 L (corner and spinning cases).
+- Maximum |Δz_c| over the whole run: 0.007 L (edge), 0.05–0.09 L (corner and spinning cases).
 - For 05b the impact sequence matches impact by impact (steps 9512/9537/9618/9701 vs
   9512/9538/9618/9702); the trajectories start to separate after the 4th impact and differ at
-  the 5th–6th impacts (≈ step 19 700), where the energies differ (2.07e-4 vs 1.42e-4 J).
+  the 5th–6th impacts (steps 19714/19857 vs 19726/19850), after which the energies differ
+  (at step 19 900: 2.07e-4 J surrogate vs 1.42e-4 J SQ).
   Tumbling impacts are sensitive to small differences in the post-impact state (orientation
   at the next contact), so late-time divergence is expected and is not, by itself, a
   discrepancy of the contact model.
@@ -165,13 +172,14 @@ vs SQ n = 1000 (orange dashed, on top), all cases. **Data:** `data/ts_<case>_sur
 ![Figure 4](plots/fig03_energy.png)
 
 **Figure 4** — `plots/fig03_energy.png`: E_tot / E₀ = (KE + E_rot + E_pot)/E₀ vs time,
-surrogate (black) vs SQ n = 1000 (orange dashed, on top). **Data:** column 15 of `data/ts_<case>_*.dat`.
+surrogate run_031 (black), STOPGAP (grey dotted) vs SQ n = 1000 (orange dashed, on top). **Data:** column 15 of `data/ts_<case>_*.dat`.
 
-- In every run (40 runs) `max(E_tot)/E₀ = 1.00000000` (column `max_etot_over_E0` of
+- In every run (40 SQ/STOPGAP runs + 6 run_031 runs) `max(E_tot)/E₀ = 1.00000000` (column `max_etot_over_E0` of
   `first_impact_summary.dat`): energy never increases; it drops only during contacts
   (damping, friction).
-- Energy at t = 0.2 s, surrogate vs SQ n = 1000: 0.834 vs 0.821 (corner), 0.411 vs 0.416 (corner tilted), 0.821 vs 0.819
-  (edge), 0.312 vs 0.280 (05a), 0.398 vs 0.274 (05b, late divergence), 0.465 vs 0.458 (05c).
+- Energy at t = 0.2 s (E/E₀), surrogate vs SQ n = 1000: 0.834 vs 0.821 (corner), 0.416 vs 0.415
+  (corner tilted), 0.821 vs 0.819 (edge), 0.289 vs 0.280 (05a), 0.399 vs 0.274 (05b, late
+  divergence), 0.465 vs 0.458 (05c).
 
 ### 3.6 Off-centre corner impact without initial spin (case 03b) — Figure 5
 
@@ -183,7 +191,7 @@ single corner still touches first, but 0.366 L sideways of the centre (2nd verte
 ![Figure 5](plots/fig_c03b_corner_tilt25_first_impact.png)
 
 **Figure 5** — `plots/fig_c03b_corner_tilt25_first_impact.png`: z_c/L, v_z, ω_x and E_rot
-around the first impact, surrogate (black, solid) vs SQ n = 1000 (orange dashed, drawn on top
+around the first impact, surrogate run_031 (black, solid), STOPGAP (grey dotted) vs SQ n = 1000 (orange dashed, drawn on top
 so that it stays visible where the two curves coincide), plus a bottom panel with the
 differences Δv_z (left axis) and Δω_x (right axis), surrogate − SQ. **Data:**
 `data/ts_c03b_corner_tilt25_surrogate.dat`, `data/ts_c03b_corner_tilt25_sq_n1000.dat`
@@ -199,8 +207,8 @@ curve must be drawn on top.
 | | surrogate | SQ n = 1000 | difference |
 |---|---|---|---|
 | contact onset (step) | 13707 | 13708 | 1 step |
-| v_z before → after (m/s) | −1.344 → +0.285 | −1.345 → +0.300 | 0.015 m/s |
-| ω after impact (rad/s) | (227.49, 0.00, 0.00) | (225.23, 0.04, 0.00) | 1.0 % |
+| v_z before → after (m/s) | −1.344 → +0.286 | −1.345 → +0.300 | 0.015 m/s |
+| ω after impact (rad/s) | (227.47, 0.00, 0.00) | (225.23, 0.04, 0.00) | 1.0 % |
 | E_rot after impact (J) | 4.31e-4 | 4.23e-4 | 2.0 % |
 | energy loss in the impact | 39.9 % | 40.1 % | — |
 | max(E_tot)/E₀ over the run | 1.0 | 1.0 | — |
@@ -211,10 +219,13 @@ curve must be drawn on top.
   the pre-impact kinetic energy is converted into rotation (E_rot ≈ 48 % (surrogate) / 47 % (SQ)
   of the pre-impact KE) and the
   rebound speed drops from 1.21 to 0.29 m/s.
-- This is the behaviour that requires the contact point (lever arm) of Spec 04 R04.2b; before
-  the stopgap the surrogate would have produced ω = 0 here.
+- This is the behaviour that requires the contact point (lever arm) of Spec 04 R04.2b. With
+  run_031 the lever arm comes from the model's contact point; the STOPGAP version gave
+  227.49 rad/s (Section 3.9). Without any contact point the surrogate would produce ω = 0 here.
 
 ### 3.7 Execution performance — Figure 6
+
+*(Measured with the STOPGAP version, run_029. run_031: Section 3.9.)*
 
 **Setup.** Four cases (03 corner, 03b corner tilted 25°, 04 edge, 05c spinning), surrogate vs
 SQ n = 1000, same inputs as above but thermo every 1000 steps and no dumps; 20 000 steps,
@@ -291,6 +302,8 @@ columns documented in the header); raw per-repeat timings: `data/timing_raw_warm
    pinned to one core.
 
 ### 3.8 Execution performance, 125 particles — Figure 7
+
+*(Measured with the STOPGAP version, run_029. run_031: Section 3.9.)*
 
 **Purpose.** Performance only; results (trajectories, packing) are **not** compared here.
 **Setup.** Multi-particle case of Spec 06: 125 cubes (L = 1 cm, random orientations, same seeds),
@@ -379,9 +392,9 @@ stopgap differ by at most 0.022 rad/s in ‖ω‖ during the impact (03b).
 ![Figure 8](plots/fig08_spin_run031_vs_sq.png)
 
 **Figure 8** — `plots/fig08_spin_run031_vs_sq.png` (script `plots/fig08_spin_run031_vs_sq.gp`):
-‖ω‖ (top) and v_z (bottom) through the first impact of the four spinning cases; run_031 (blue),
-run_029 + STOPGAP (black), SQ n = 1000 (orange dashed). run_031 lies on top of the stopgap curve.
-**Data:** `data/ts_<case>_run031.dat` (same columns as the other time series, F_z not recorded),
+‖ω‖ (top) and v_z (bottom) through the first impact of the four spinning cases; run_031 (black),
+run_029 + STOPGAP (grey dotted), SQ n = 1000 (orange dashed). run_031 and the STOPGAP coincide.
+**Data:** `data/ts_<case>_surrogate.dat` (run_031), `data/ts_<case>_stopgap.dat`,
 `data/first_impact_run031_vs_sq.dat`; script `scripts/cmp_run031_vs_sq.py`.
 
 **Cost.** Warm runs, 1 core, 5 repeats (single particle) / 3 repeats (125 cubes):
@@ -432,15 +445,18 @@ expected from model differences, not from the surrogate geometry:
   axis (227 vs 225 rad/s, surrogate vs SQ n = 1000).
 - Symmetric corner/edge impacts give no spurious spin in either model; restitution ≈ 0.90.
 - Energy is never created in any run.
-- The surrogate's contact geometry (overlap from the ML model, contact point from the exact
-  cube geometry, stopgap) therefore reproduces native superquadric contact dynamics for a
-  sharp cube, at L = 1 cm.
-- Performance: per contact evaluation the superquadric is ≈ 7–10× faster (≈ 1.5–2 µs vs
-  14.8 µs per LibTorch forward pass, plus a one-off ≈ 16 ms warm-up); in single-particle runs the
-  total loop time is similar (surrogate 15–22 % faster for short contacts, 5 % slower for a long
-  contact) because neighbour bookkeeping dominates.
-- Performance with 125 particles (3.8): with batched model calls the surrogate wall contact is of
-  the same order as SQ (1.6 s vs 1.0–2.5 s per 30 000 steps; unbatched it was 17.3 s). Whole-run
+- The surrogate's contact geometry (overlap **and contact point from the ML model**, run_031)
+  therefore reproduces native superquadric contact dynamics for a sharp cube, at L = 1 cm; the
+  earlier STOPGAP version (contact point computed in LIGGGHTS) gives the same results within
+  0.02 rad/s and 2e-5 m/s.
+- Performance (STOPGAP version, 3.7): per contact evaluation the superquadric is ≈ 7–10× faster
+  (≈ 1.5–2 µs vs 14.8 µs per LibTorch forward pass, plus a one-off ≈ 16 ms warm-up); in
+  single-particle runs the total loop time is similar because neighbour bookkeeping dominates.
+  **run_031 (3.9) is ≈ 6× slower per call than run_029** (≈ 92 µs), so the superquadric is now
+  ≈ 10–40× faster per contact evaluation; not a criterion at this stage.
+- Performance with 125 particles (3.8, STOPGAP version): with batched model calls the surrogate
+  wall contact is of the same order as SQ (1.6 s vs 1.0–2.5 s per 30 000 steps; unbatched it was
+  17.3 s); with run_031 it is 9.6 s (3.9). Whole-run
   times (1.7 s vs 20.5 s) are not yet comparable: 85 % of the SQ run is superquadric cube–cube
   contact, which the surrogate replaces by a sphere placeholder until a cube–cube surrogate exists.
 - Limits: numerical comparison only, single size (L = 1 cm), one material, wall contacts only
@@ -450,9 +466,9 @@ expected from model differences, not from the surrogate geometry:
 ## 6. Reproduction
 
 ```bash
-# surrogate build: build/ (ENABLE_SURROGATE=ON); SQ build from a copy of src/ (see
+# surrogate build: build/ (ENABLE_SURROGATE=ON, model run_031); SQ build from a copy of src/ (see
 # test_cases/superquadric_reference/README.md). Runs: 5 cases × (surrogate + 7 SQ n) + case 03b × (surrogate + SQ n=1000),
-# thermo every step, 20 000 steps; then:
+# thermo every step, 20 000 steps; the STOPGAP curves use the binary of tag stopgap-baseline; then:
 cd DOCUMENTATION.md/comparison_surrogate_vs_superquadric/plots
 for f in fig*.gp; do gnuplot "$f"; done
 ```
@@ -463,7 +479,13 @@ Scripts used to generate the runs and data (kept for reference): `scripts/` in t
 (`make_sq.py` inputs, `make_runs.py`/`make_runs2.py` per-step thermo, `run1.sh` one run,
 `extract.py` → `first_impact_summary.dat` + time series, `dev.py` → `deviation_vs_sq.dat`,
 `thin.py` sampling). They contain absolute paths of the original machine (`/tmp/opencode/cmpw`,
-repo path); adapt before reuse.
+repo path); adapt before reuse. The run_031 time series (2026-12-02) were produced with the same
+per-step thermo (`make_runs.py` settings) and thinned like `thin.py`; the previous surrogate
+files were renamed `ts_<case>_stopgap.dat`.
+
+Raw outputs with VTK for post-processing (ParaView), same inputs:
+`test_cases/surrogate_contact/output/run031_contactpoint/<case>/` (run_031) and
+`test_cases/surrogate_contact/output/stopgap_run029/<case>/` (STOPGAP), see the `README.md` there.
 
 ## 7. Files
 
@@ -471,7 +493,7 @@ repo path); adapt before reuse.
 |---|---|
 | `data/first_impact_summary.dat` | first-impact metrics, all cases × models (header documents columns) |
 | `data/deviation_vs_sq.dat` | SQ − surrogate deviations vs blockiness (one block per case) |
-| `data/ts_<case>_<model>.dat` | time series (42 files) |
+| `data/ts_<case>_<model>.dat` | time series: `surrogate` = run_031, `stopgap`, `sq_nN` (48 files) |
 | `plots/common.gp` | shared gnuplot settings (run scripts from `plots/`) |
 | `plots/fig01_convergence_first_impact.{gp,png}` | Figure 1 |
 | `plots/fig02_trajectories_full.{gp,png}` | Figure 2 |
@@ -485,7 +507,8 @@ repo path); adapt before reuse.
 | `plots/fig07_execution_time_125cubes.{gp,png}` | Figure 7 (performance, 125 cubes) |
 | `data/timing_125cubes.dat`, `data/timing_raw_125cubes.dat` | 125-cube timings (mean, raw incl. MPI) |
 | `data/timing_raw_run031_single.dat`, `data/timing_raw_run031_125cubes.dat`, `scripts/run_perf_run031.sh` | run_029+STOPGAP vs run_031 timings (§3.9) |
-| `data/first_impact_run031_vs_sq.dat`, `data/ts_<case>_run031.dat`, `scripts/cmp_run031_vs_sq.py` | run_031 spin vs SQ (§3.9) |
+| `data/first_impact_run031_vs_sq.dat`, `scripts/cmp_run031_vs_sq.py` | run_031 spin vs SQ (§3.9) |
+| `data/ts_<case>_stopgap.dat` | time series of the STOPGAP version (run_029, tag stopgap-baseline) |
 | `plots/fig08_spin_run031_vs_sq.{gp,png}` | Figure 8 |
 | `scripts/run_perf_125.sh` | 125-cube timing runs (surrogate, SQ, SQ + sphere pair; np 1/2/4) |
 | `scripts/` | Python scripts that generated inputs, runs and data |

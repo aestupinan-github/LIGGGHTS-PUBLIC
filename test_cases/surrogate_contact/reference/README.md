@@ -1,7 +1,7 @@
 # Reference results — surrogate contact test cases
 
 Frozen results used as a regression reference. Do **not** overwrite by hand; `run_tests.sh`
-writes new runs to `../output/` (git-ignored). Compare a new run against these files.
+writes new runs to `../output/run031_contactpoint/` (git-ignored; stopgap runs in `../output/stopgap_run029/`, see `../output/README.md`). Compare a new run against these files.
 
 - Regenerated: 2026-12-02 with model **run_031** (signed distance + contact point from the model,
   Spec 04 R04.2b-i), `SS_models/ss-cube-walls` model SHA256 a15655591c1c…61123320. Accepted

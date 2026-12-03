@@ -1,0 +1,148 @@
+
+
+*******************************************************************************
+Thu Dec  3 12:13:56 2026
+
+
+FIT:    data read from F u 3:5
+        format = x:z
+        x range restricted to [0.00000 : 1150.00]
+        #datapoints = 4
+        residuals are weighted equally (unit weight)
+
+function used for fitting: fw(x)
+	fw(x) = aw + bw*x
+fitted parameters initialized with current variable values
+
+iter      chisq       delta/lim  lambda   aw            bw           
+   0 2.5189500000e-01   0.00e+00  6.52e+00    3.000000e+00   1.500000e-02
+   4 3.2851824600e-04  -1.66e-03  6.52e-04    3.325199e+00   1.479639e-02
+
+After 4 iterations the fit converged.
+final sum of squares of residuals : 0.000328518
+rel. change during last iteration : -1.66143e-08
+
+degrees of freedom    (FIT_NDF)                        : 2
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 0.0128164
+variance of residuals (reduced chisquare) = WSSR/ndf   : 0.000164259
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+aw              = 3.3252           +/- 0.009507     (0.2859%)
+bw              = 0.0147964        +/- 1.635e-05    (0.1105%)
+
+correlation matrix of the fit parameters:
+                aw     bw     
+aw              1.000 
+bw             -0.739  1.000 
+
+
+*******************************************************************************
+Thu Dec  3 12:13:56 2026
+
+
+FIT:    data read from F u 3:11
+        format = x:z
+        x range restricted to [0.00000 : 1150.00]
+        #datapoints = 4
+        residuals are weighted equally (unit weight)
+
+function used for fitting: fc(x)
+	fc(x) = ac + bc*x
+fitted parameters initialized with current variable values
+
+iter      chisq       delta/lim  lambda   ac            bc           
+   0 3.2655400000e-01   0.00e+00  1.48e+01    1.900000e+01   1.500000e-02
+   4 1.2908321039e-02  -3.40e-06  1.48e-03    1.939727e+01   1.463616e-02
+
+After 4 iterations the fit converged.
+final sum of squares of residuals : 0.0129083
+rel. change during last iteration : -3.3983e-11
+
+degrees of freedom    (FIT_NDF)                        : 2
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 0.0803378
+variance of residuals (reduced chisquare) = WSSR/ndf   : 0.00645416
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+ac              = 19.3973          +/- 0.0596       (0.3072%)
+bc              = 0.0146362        +/- 0.0001025    (0.7003%)
+
+correlation matrix of the fit parameters:
+                ac     bc     
+ac              1.000 
+bc             -0.739  1.000 
+
+
+*******************************************************************************
+Thu Dec  3 12:16:55 2026
+
+
+FIT:    data read from F u 3:5
+        format = x:z
+        x range restricted to [0.00000 : 1150.00]
+        #datapoints = 4
+        residuals are weighted equally (unit weight)
+
+function used for fitting: fw(x)
+	fw(x) = aw + bw*x
+fitted parameters initialized with current variable values
+
+iter      chisq       delta/lim  lambda   aw            bw           
+   0 2.5189500000e-01   0.00e+00  6.52e+00    3.000000e+00   1.500000e-02
+   4 3.2851824600e-04  -1.66e-03  6.52e-04    3.325199e+00   1.479639e-02
+
+After 4 iterations the fit converged.
+final sum of squares of residuals : 0.000328518
+rel. change during last iteration : -1.66143e-08
+
+degrees of freedom    (FIT_NDF)                        : 2
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 0.0128164
+variance of residuals (reduced chisquare) = WSSR/ndf   : 0.000164259
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+aw              = 3.3252           +/- 0.009507     (0.2859%)
+bw              = 0.0147964        +/- 1.635e-05    (0.1105%)
+
+correlation matrix of the fit parameters:
+                aw     bw     
+aw              1.000 
+bw             -0.739  1.000 
+
+
+*******************************************************************************
+Thu Dec  3 12:16:55 2026
+
+
+FIT:    data read from F u 3:11
+        format = x:z
+        x range restricted to [0.00000 : 1150.00]
+        #datapoints = 4
+        residuals are weighted equally (unit weight)
+
+function used for fitting: fc(x)
+	fc(x) = ac + bc*x
+fitted parameters initialized with current variable values
+
+iter      chisq       delta/lim  lambda   ac            bc           
+   0 3.2655400000e-01   0.00e+00  1.48e+01    1.900000e+01   1.500000e-02
+   4 1.2908321039e-02  -3.40e-06  1.48e-03    1.939727e+01   1.463616e-02
+
+After 4 iterations the fit converged.
+final sum of squares of residuals : 0.0129083
+rel. change during last iteration : -3.3983e-11
+
+degrees of freedom    (FIT_NDF)                        : 2
+rms of residuals      (FIT_STDFIT) = sqrt(WSSR/ndf)    : 0.0803378
+variance of residuals (reduced chisquare) = WSSR/ndf   : 0.00645416
+
+Final set of parameters            Asymptotic Standard Error
+=======================            ==========================
+ac              = 19.3973          +/- 0.0596       (0.3072%)
+bc              = 0.0146362        +/- 0.0001025    (0.7003%)
+
+correlation matrix of the fit parameters:
+                ac     bc     
+ac              1.000 
+bc             -0.739  1.000 

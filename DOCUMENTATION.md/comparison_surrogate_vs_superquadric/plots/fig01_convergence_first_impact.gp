@@ -1,6 +1,6 @@
 load "common.gp"
 set output "fig01_convergence_first_impact.png"
-set multiplot layout 1,2 title "First impact: superquadric (SQ) converges to the surrogate as corners sharpen"
+set multiplot layout 1,2 title "First impact: superquadric (SQ) converges to the surrogate (run\\_031) as corners sharpen"
 set logscale x
 set xlabel "SQ corner rounding / L   (blockiness 10 ... 1000)"
 set xrange [0.0007:0.12]

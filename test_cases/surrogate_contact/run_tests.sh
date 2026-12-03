@@ -13,8 +13,11 @@ set -e
 LIGGGHTS_BIN="/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/build/liggghts"
 TEST_DIR="/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/test_cases/surrogate_contact"
 MODEL_DIR="/home/su_estupinan@private.list.lu/SpaceLights/LIGGGHTS-PUBLIC/SS_models"
-# Tests run from output/test_N/, so the model path resolver needs this
+# Tests run from output/<label>/<case>/, so the model path resolver needs this
 export SS_MODELS_DIR="$MODEL_DIR"
+# Output folder label: current code + model run_031 (contact point from the model).
+# Stopgap results (run_029, tag stopgap-baseline) are in output/stopgap_run029/ (see output/README.md).
+OUT_LABEL="${OUT_LABEL:-run031_contactpoint}"
 
 # Color codes
 RED='\033[0;31m'
@@ -88,7 +91,7 @@ run_test() {
     print_header "Running Test $test_num: $test_name"
     
     # Create output directory
-    local output_dir="$TEST_DIR/output/test_$test_num"
+    local output_dir="$TEST_DIR/output/$OUT_LABEL/$(basename "$input_file" .in)"
     mkdir -p "$output_dir"
     
     # Run test with output
@@ -177,12 +180,12 @@ print_header "Test Summary"
 if [ $FAILED -eq 0 ]; then
     print_success "All tests passed!"
     echo ""
-    echo "Results location: $TEST_DIR/output/"
+    echo "Results location: $TEST_DIR/output/$OUT_LABEL/"
     echo "Check output files for detailed results."
     exit 0
 else
     print_error "$FAILED test(s) failed"
     echo ""
-    echo "Check log files in: $TEST_DIR/output/"
+    echo "Check log files in: $TEST_DIR/output/$OUT_LABEL/"
     exit 1
 fi

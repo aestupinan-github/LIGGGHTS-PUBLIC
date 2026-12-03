@@ -87,7 +87,7 @@ These tests verify Spec 04 Phase 3C design decisions:
 
 ## Output
 
-Each run writes VTK files (ParaView) to `output/test_N/post/<test>_<step>.vtk`
+Each run writes VTK files (ParaView) to `output/run031_contactpoint/<input name>/post/<test>_<step>.vtk` (stopgap runs: `output/stopgap_run029/`, see `output/README.md`)
 (id, type, x, v, f, omega, radius, mass, orientation as `TENSOR`).
 Mass must be set **after** `set diameter` (which recomputes it as a sphere): `mass = rho*L^3`.
 
